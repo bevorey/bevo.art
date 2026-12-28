@@ -68,7 +68,12 @@
     if (it.type === 'music') {
       // Same tile as the gallery: cover (or title and tracks) with a play button; plays in the viewer
       const PLAY = '<span class="gt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>';
-      body = open(`<div class="work-image work-music-tile">
+      body = it.spotifyEmbed
+        ? `${open(head)}
+           <iframe class="work-player" src="${esc(it.spotifyEmbed)}" height="152" loading="lazy"
+             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+             title="${esc(it.title)} by ${esc(it.artist)} on Spotify"></iframe>`
+        : open(`<div class="work-image work-music-tile">
           ${it.cover
             ? `<img src="${esc(local(it.cover))}" alt="" loading="lazy">`
             : `<div class="gt-cover"><span class="gt-cover-title">${esc(it.title)}</span>

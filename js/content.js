@@ -197,6 +197,8 @@ window.BEVO = {
       appleEmbed: 'https://embed.music.apple.com/us/album/35-single/6782352168?theme=dark',
       appleUrl:   'https://music.apple.com/us/album/35-single/6782352168',
       spotifyUrl: 'https://open.spotify.com/artist/4mF9PGVr6woqdnAS30mKvW',
+      // Played right on the BEVO Artists slide (the gallery viewer uses the Apple player)
+      spotifyEmbed: 'https://open.spotify.com/embed/artist/4mF9PGVr6woqdnAS30mKvW?utm_source=generator&theme=0',
     },
     {
       id: 'sample-low-tide', type: 'music', artist: 'Kairo Wynter', sample: true,
