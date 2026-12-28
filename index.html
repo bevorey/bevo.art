@@ -37,10 +37,9 @@
         <a href="#featured"   class="nav-link">Featured</a>
         <a href="#open-stage" class="nav-link">Open Stage</a>
         <a href="#gallery"    class="nav-link">Gallery</a>
-        <a href="#words"      class="nav-link">Words</a>
         <a href="#token"      class="nav-link">Token</a>
         <a href="#about"      class="nav-link">About</a>
-        <a href="docs/BEVO_Whitepaper_v2.3.pdf" class="nav-cta" target="_blank" rel="noopener">Whitepaper</a>
+        <a href="docs/BEVO_Whitepaper_v2.4.pdf" class="nav-cta" target="_blank" rel="noopener">Whitepaper</a>
       </nav>
 
       <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -161,45 +160,38 @@
     <!-- ─── Gallery ───────────────────────────────────────────────────────── -->
     <section id="gallery" class="section">
       <div class="container">
-        <div class="section-header">
-          <p class="section-label">Visual art</p>
-          <h2 class="section-title">Gallery</h2>
-          <div class="section-rule"></div>
-          <p class="section-intro">Every image starts as words. Each piece is shown with the line it grew from.</p>
+        <div class="section-header gallery-head">
+          <div>
+            <p class="section-label">Music, art, writing and video</p>
+            <h2 class="section-title">Gallery</h2>
+            <div class="section-rule"></div>
+            <p class="section-intro">Every piece starts as words. Open any work to see it full size, listen, or watch, and like the ones that move you.</p>
+          </div>
+          <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Show"></div>
         </div>
         <div id="gallery-grid" class="gallery-grid"></div>
       </div>
     </section>
 
-    <hr class="gold-rule">
-
-    <!-- ─── Words ─────────────────────────────────────────────────────────── -->
-    <section id="words" class="section">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-label">Poetry &amp; prose</p>
-          <h2 class="section-title">Words</h2>
-          <div class="section-rule"></div>
-          <p class="section-intro">The writing is the root system. The images and songs on BEVO grow from it.</p>
-        </div>
-        <div class="words-layout">
-          <div>
-            <h3 class="words-col-title">Poems</h3>
-            <div id="poetry-list"></div>
-          </div>
-          <div>
-            <h3 class="words-col-title">Books &amp; stories</h3>
-            <div id="books-list"></div>
+    <dialog class="viewer" id="viewer" aria-labelledby="vw-title">
+      <div class="vw-frame">
+        <div class="vw-stage"></div>
+        <div class="vw-side">
+          <div class="vw-info"></div>
+          <div class="vw-nav">
+            <button type="button" class="spot-arrow" data-vw="prev" aria-label="Previous work">&#8592;</button>
+            <button type="button" class="spot-arrow" data-vw="next" aria-label="Next work">&#8594;</button>
           </div>
         </div>
+        <button type="button" class="vw-close" data-vw="close" aria-label="Close">&#215;</button>
       </div>
-    </section>
+    </dialog>
 
     <hr class="gold-rule">
 
     <!-- ─── Token ─────────────────────────────────────────────────────────── -->
     <section id="token" class="section">
-      <div class="container" id="token-block"></div>
+      <div class="container" id="token-block" data-mode="compact"></div>
     </section>
 
     <hr class="gold-rule">
@@ -226,6 +218,7 @@
       <nav class="footer-links" id="footer-links" aria-label="Footer navigation"></nav>
       <p class="footer-copy" id="footer-year">© bevo.art</p>
     </div>
+    <div class="container"><p class="footer-legal" id="footer-legal"></p></div>
   </footer>
 
   <!-- ─── Scripts ───────────────────────────────────────────────────────── -->
@@ -234,6 +227,9 @@
   <script src="js/carousel.js"></script>
   <script src="js/featured.js"></script>
   <script src="js/sections.js"></script>
+  <script src="js/engage.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/tokenomics.js"></script>
   <script src="js/token.js"></script>
   <script src="js/form.js"></script>
 

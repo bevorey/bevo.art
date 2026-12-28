@@ -1,5 +1,5 @@
 /* ─── Page sections ───────────────────────────────────────────────────────
-   Fills Open Stage, Gallery, Words, the message from Bevo and the footer
+   Fills Open Stage, the message from Bevo and the footer
    from content.js. Edit content.js, not this file, to change what shows.
 ──────────────────────────────────────────────────────────────────────── */
 
@@ -25,43 +25,6 @@
     if ($('stage-status')) $('stage-status').textContent = B.openStage.status;
   }
 
-  // ── Gallery ───────────────────────────────────────────────────────────
-  if ($('gallery-grid') && B.gallery) {
-    $('gallery-grid').innerHTML = B.gallery.map(g => `
-      <figure class="gallery-item">
-        ${g.src
-          ? `<div class="gallery-frame"><img src="${g.src}" alt="${g.title}" loading="lazy"></div>`
-          : `<div class="gallery-frame is-empty">${g.title}</div>`}
-        ${g.src ? `
-        <figcaption class="gallery-caption">
-          <p class="gallery-title">${g.title}</p>
-          ${g.poem ? `<p class="gallery-poem">${g.poem}</p>` : ''}
-        </figcaption>` : ''}
-      </figure>`).join('');
-  }
-
-  // ── Words ─────────────────────────────────────────────────────────────
-  if ($('poetry-list') && B.poetry) {
-    $('poetry-list').innerHTML = B.poetry.map(p => `
-      <article class="poem-item">
-        <div>
-          <h4 class="poem-title">${p.title}</h4>
-          <p class="poem-excerpt">${p.excerpt}</p>
-        </div>
-        <span class="poem-meta">${p.year}</span>
-      </article>`).join('');
-  }
-
-  if ($('books-list') && B.books) {
-    $('books-list').innerHTML = B.books.map(b => `
-      <article class="book-item">
-        <p class="book-meta">${[b.genre, b.year].filter(Boolean).join(', ')}</p>
-        <h4 class="book-title">${b.title}</h4>
-        ${b.desc ? `<p class="book-desc">${b.desc}</p>` : ''}
-        ${b.link ? `<a class="book-link" href="${b.link}" target="_blank" rel="noopener">Read</a>` : ''}
-      </article>`).join('');
-  }
-
   // ── A message from Bevo ───────────────────────────────────────────────
   if ($('message-body') && B.message) {
     const m = B.message;
@@ -80,10 +43,11 @@
       ['Spotify',     s.spotify],
       ['Apple Music', s.apple],
       ['Telegram',    s.telegram],
-      ['Whitepaper',  B.site && B.site.whitepaper],
+      ['Whitepaper',  B.site && B.site.whitepaper && (window.BEVO_ROOT || '') + B.site.whitepaper],
     ].filter(([, url]) => url);
     $('footer-links').innerHTML = links.map(([label, url]) =>
       `<a href="${url}" class="footer-link" target="_blank" rel="noopener">${label}</a>`).join('');
   }
   if ($('footer-year')) $('footer-year').textContent = `© ${new Date().getFullYear()} bevo.art`;
+  if ($('footer-legal') && B.token) $('footer-legal').textContent = B.token.disclaimer;
 })();

@@ -1,0 +1,9 @@
+{
+  "name": "bevo-art",
+  "private": true,
+  "description": "bevo.art static site. The only dependency is for the gallery likes/views function.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

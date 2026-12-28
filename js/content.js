@@ -5,8 +5,9 @@ window.BEVO = {
   site: {
     name:        'BEVO',
     domain:      'bevo.art',
-    description: 'BEVO is a launchpad for music, art and writing. It begins with the work of Bevo Rey and opens its stage to everyone.',
-    whitepaper:  'docs/BEVO_Whitepaper_v2.3.pdf',
+    description: 'BEVO is an art community that launches music, art and writing. It opens the stage to everyone, and $BEVO holders decide who becomes the next big artist and which works get featured.',
+    whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
+    tokenPage:   'pages/token.html',
   },
 
   social: {
@@ -44,7 +45,7 @@ window.BEVO = {
     {
       id:      'bevo-rey',
       name:    'Bevo Rey',
-      avatar:  'images/bevo-logo.png',
+      avatar:  'images/bevo-logo-silver.png',
       mediums: ['Music', 'Art', 'Writing'],
       bio:     'Musician, poet and digital artist, and the founder of BEVO. Every image and song starts as words.',
       links: [
@@ -128,94 +129,166 @@ window.BEVO = {
       { title: 'Holders vote',           text: '$BEVO holders help decide who is featured next.' },
       { title: 'Become a BEVO Artist',   text: 'Featured artists join the roster and the Featured Artists spotlight. Songs can land on a BEVO album.' },
     ],
-    status: 'Submissions open in Phase 3 of the roadmap. Join the list and you’ll hear first.',
+    status: 'Submissions open in the Growth stage of the roadmap. Join the list and you’ll hear first.',
   },
 
-  // ── Gallery ───────────────────────────────────────────────────────────────
-  // Every image has a literary root: `poem` is the line it grew from.
-  // PLACEHOLDER LINES: replace each `poem` with your own words.
+  // ── Gallery: music, art, writing and video in one grid ────────────────────
+  // Shown in this order. Visitors can filter by type.
+  //
+  // id:   permanent and unique, lowercase letters, numbers and dashes.
+  //       Likes and views are stored against it, so never change an id
+  //       once the item is live, or its counts start again from zero.
+  // type: 'art' | 'music' | 'writing' | 'video'
+  //
+  //   art:     src (image), line (the words it grew from)
+  //   music:   meta, tracks, appleEmbed (player shown when opened),
+  //            spotifyUrl / appleUrl (links), cover (optional image)
+  //   writing: text (array of lines; '' makes a stanza break)
+  //   video:   youtube: 'VIDEO_ID'  (from youtube.com/watch?v=VIDEO_ID)
+  //         or tiktok:  'VIDEO_ID'  (the number at the end of the TikTok link)
+  //            poster (image for the tile; YouTube makes its own if left out)
+  //            preview (optional short muted .mp4 loop for the tile, under 5 MB)
+  //
+  // PLACEHOLDERS: the art lines and the three poems are placeholder words.
+  // Replace them with your own.
   gallery: [
     {
-      id:    'g1',
+      id: 'silence-is-not-free', type: 'art', artist: 'Bevo Rey',
       title: 'Silence Is Not Free',
-      poem:  'They covered the mouth and called it safety. The art remained.',
       src:   'images/freeart.png',
+      line:  'They covered the mouth and called it safety. The art remained.',
     },
     {
-      id:    'g2',
+      id: '35', type: 'music', artist: 'Bevo Rey',
+      title:      '35',
+      meta:       'Single, 2026',
+      tracks:     ['Invisible', 'Guard Your Heart', 'Turquoise Dream'],
+      appleEmbed: 'https://embed.music.apple.com/us/album/35-single/6782352168?theme=dark',
+      appleUrl:   'https://music.apple.com/us/album/35-single/6782352168',
+      spotifyUrl: 'https://open.spotify.com/artist/4mF9PGVr6woqdnAS30mKvW',
+    },
+    {
+      id: 'stone-and-light', type: 'writing', artist: 'Bevo Rey',
+      title: 'Stone and Light',
+      text: ['Rise above the noise,', 'arms wide as the horizon.', 'Stone holds the light', 'long after the sun has gone.'],
+    },
+    {
+      id: 'fractured', type: 'art', artist: 'Bevo Rey',
       title: 'Fractured',
-      poem:  'The face behind the frame knows which mirror lies.',
       src:   'images/art-watercolor.jpg',
+      line:  'The face behind the frame knows which mirror lies.',
     },
     {
-      id:    'g3',
+      id: 'ascension', type: 'art', artist: 'Bevo Rey',
       title: 'Ascension',
-      poem:  'Arms wide as the horizon. Stone holds the light.',
       src:   'images/art-figure.png',
+      line:  'Arms wide as the horizon. Stone holds the light.',
     },
     {
-      id:    'g4',
+      id: 'caribbean-frequency', type: 'writing', artist: 'Bevo Rey',
+      title: 'Caribbean Frequency',
+      text: ['The island does not hurry.', 'It arrives exactly when it means to,', '', 'salt and certainty.'],
+    },
+    {
+      id: 'classical-frequency', type: 'art', artist: 'Bevo Rey',
       title: 'Classical Frequency',
-      poem:  'Even marble chews gum.',
       src:   'images/art-david.jpg',
+      line:  'Even marble chews gum.',
     },
     {
-      id:    'g5',
+      id: 'tribal-memory', type: 'art', artist: 'Bevo Rey',
       title: 'Tribal Memory',
-      poem:  'These lines were drawn before language.',
       src:   'images/tribal-pattern.jpg',
+      line:  'These lines were drawn before language.',
     },
     {
-      id:    'g6',
-      title: 'Next piece in progress',
-      poem:  '',
-      src:   '',
+      id: 'the-token-and-the-song', type: 'writing', artist: 'Bevo Rey',
+      title: 'The Token and the Song',
+      text: ['They said art had no price.', 'We gave it a contract address.'],
     },
+
+    // Video examples: copy one, fill in the ID, and remove the // marks.
+    // { id: 'turquoise-dream-video', type: 'video', artist: 'Bevo Rey', title: 'Turquoise Dream', youtube: 'VIDEO_ID' },
+    // { id: 'invisible-short',       type: 'video', artist: 'Bevo Rey', title: 'Invisible', tiktok: 'VIDEO_ID', poster: 'images/freeart.png' },
   ],
 
-  // ── Words: poetry & prose ─────────────────────────────────────────────────
-  // PLACEHOLDERS: replace with your real poems and books.
-  poetry: [
-    { id: 'p1', title: 'Stone and Light',       year: '2024', excerpt: 'Rise above the noise / arms wide as the horizon' },
-    { id: 'p2', title: 'Blue Truth',            year: '2024', excerpt: 'The face behind the frame / knows which mirror lies' },
-    { id: 'p3', title: 'The Token and the Song',year: '2023', excerpt: 'They said art had no price. / We gave it a contract address.' },
-    { id: 'p4', title: 'Caribbean Frequency',   year: '2023', excerpt: 'The island does not hurry. / It arrives exactly when it means to.' },
-  ],
-
-  books: [
-    { id: 'b1', title: 'Title of first book', genre: 'Poetry collection', year: '2024', desc: 'One line on what the book is about.', link: '' },
-    { id: 'b2', title: 'Title of short story', genre: 'Short fiction',   year: '2023', desc: 'One line on what the story is about.', link: '' },
-  ],
-
-  // ── Token (whitepaper v2.3) ───────────────────────────────────────────────
+  // ── Token (whitepaper v2.4) ───────────────────────────────────────────────
+  // The landing page shows a summary; pages/token.html shows everything.
+  // The charts calculate from maxSupply, openingPrice and launchPool.
   token: {
     name:            'BEVO NFT ART TOKEN',
     symbol:          '$BEVO',
     chain:           'Binance Smart Chain',
     standard:        'BEP-20',
-    dex:             'PancakeSwap V3',
-    contractAddress: '',   // paste the address here at launch; buy buttons appear automatically
-    stats: [
-      { value: '5B',  label: 'Fixed supply, no minting' },
-      { value: '0%',  label: 'Transfer tax' },
-      { value: '20%', label: 'Burned at launch' },
-      { value: '2:1', label: 'V1 holder airdrop' },
+    dex:             'PancakeSwap Infinity',
+    lock:            'UNCX',
+    contractAddress: '0x2dd5765Ffc9c50d398bF2E0647228d6505b989dC',
+    poolLive:        false,  // set to true when the PancakeSwap pool is live: the Buy button appears
+    holderForm:      '',     // link to the original-holder wallet form, once it is published
+    audit:           '',     // link to the audit report, once it is published
+
+    maxSupply:    7770000,
+    openingPrice: 0.000001,          // BNB per BEVO
+    launchPool:   { bevo: 1000000, bnb: 1 },
+    release:      { bevo: 1000000, bnb: 1, count: 3 },
+
+    // color: chart colours, checked for colour-blind separation on the dark background
+    allocation: [
+      { key: 'liquidity', label: 'Liquidity reserve', bevo: 3000000, color: '#d28e05',
+        terms: 'Locked. 1M released each year for three years; BEVO the pool does not need is burned.' },
+      { key: 'exchange',  label: 'Exchange reserve',  bevo: 3000000, color: '#338ced',
+        terms: 'Locked for nine months, then available for signed exchange agreements.' },
+      { key: 'initial',   label: 'Initial offering',  bevo: 1000000, color: '#00a888',
+        terms: 'Paired with 1 BNB on PancakeSwap Infinity. All of it can be bought from the first trade.' },
+      { key: 'dev',       label: 'Development fund',  bevo: 770000,  color: '#e76624',
+        terms: 'Released in stages for early project development, from a multi-signature wallet.' },
     ],
-    distribution: [
-      { label: 'Launch burn',       tokens: '1,000,000,000', pct: '20%', purpose: 'Immediate deflationary signal' },
-      { label: 'Public presale',    tokens: '1,500,000,000', pct: '30%', purpose: 'Community distribution' },
-      { label: 'Liquidity pool',    tokens: '1,000,000,000', pct: '20%', purpose: 'PancakeSwap V3 initial LP' },
-      { label: 'Treasury',          tokens: '750,000,000',   pct: '15%', purpose: 'Burns, airdrops, LP deepening' },
-      { label: 'V1 holder airdrop', tokens: '500,000,000',   pct: '10%', purpose: '2:1 claim for V1 holders' },
-      { label: 'Development',       tokens: '250,000,000',   pct: '5%',  purpose: 'Ongoing creative and tech work' },
+
+    devFund: [
+      { label: 'Product and security',       bevo: 250000, covers: 'Building the project, smart contracts, audits' },
+      { label: 'Community and rewards',      bevo: 200000, covers: 'Early contributors, airdrops, holder programmes' },
+      { label: 'Marketing and partnerships', bevo: 150000, covers: 'Launch promotion, content, collaborations' },
+      { label: 'Legal and operations',       bevo: 100000, covers: 'Legal advice, compliance, running costs' },
+      { label: 'Contingency',                bevo: 70000,  covers: 'Unplanned needs' },
     ],
-    v1Note: 'Every verified V1 holder can claim in V2: 2 V1 BEVO = 1 V2 BEVO. The snapshot is taken at the time of the January 2023 exploit. Claim details are announced at launch, and nothing is needed from you before then.',
+
+    v1Contract: '0xc6cb12df4520b7bf83f64c79c585b8462e18b6aa',
+
+    locks: [
+      { what: 'Initial liquidity: 1M BEVO + 1 BNB', starts: 'As soon as it is supplied', first: '1 year', then: 'Relocked for 1 year' },
+      { what: 'Yearly liquidity additions',         starts: 'As soon as each is supplied', first: '1 year', then: 'Relocked for 1 year' },
+      { what: 'Liquidity reserve: 3M BEVO',         starts: 'Launch', first: '1 year',   then: '1M is released and the rest is relocked for 1 year' },
+      { what: 'Exchange reserve: 3M BEVO',          starts: 'Launch', first: '9 months', then: 'BEVO under a signed agreement is released and the rest is relocked for 1 year' },
+    ],
+
+    // status: 'complete' | 'pending' | 'planned'
     roadmap: [
-      { phase: 'Phase 1', items: ['V2 contract deployed on BSC', 'PancakeSwap V3 pool launched', '20% launch burn on-chain', 'V1 holder snapshot published'] },
-      { phase: 'Phase 2', items: ['V1 2:1 airdrop claim portal', 'NFT minting begins on bevo.art', 'Independent audit published'] },
-      { phase: 'Phase 3', items: ['First treasury burn', 'First holder airdrop', 'Open submissions return', 'Holder voting on featured work'] },
-      { phase: 'Phase 4', items: ['Ongoing NFT drops, burns and LP deepening', 'BEVO Artists roster', 'First BEVO album'] },
+      { stage: 'Launch',   status: 'complete', milestone: 'Contract deployed on BSC mainnet' },
+      { stage: 'Launch',   status: 'pending',  milestone: 'Initial offering: 1M BEVO + 1 BNB on PancakeSwap Infinity, locked with UNCX' },
+      { stage: 'Launch',   status: 'pending',  milestone: 'Liquidity and exchange reserves locked with UNCX' },
+      { stage: 'Launch',   status: 'pending',  milestone: 'Independent smart contract audit published' },
+      { stage: 'Launch',   status: 'pending',  milestone: 'NFT collection launches on OpenSea' },
+      { stage: 'Launch',   status: 'pending',  milestone: 'Original holder wallet submissions and vetting open' },
+      { stage: 'Launch',   status: 'pending',  milestone: 'First-stage original holder distribution' },
+      { stage: 'Month 9',  status: 'planned',  milestone: 'Exchange reserve unlocks for exchange agreements' },
+      { stage: 'Month 12', status: 'planned',  milestone: 'First liquidity release; unmatched BEVO burned' },
+      { stage: 'After a reserve unlocks', status: 'planned', milestone: 'Second-stage original holder distribution' },
+      { stage: 'Month 24', status: 'planned',  milestone: 'Second liquidity release; unmatched BEVO burned' },
+      { stage: 'Month 36', status: 'planned',  milestone: 'Third liquidity release; unmatched BEVO burned' },
+      { stage: 'Growth',   status: 'planned',  milestone: 'Open submissions return' },
+      { stage: 'Growth',   status: 'planned',  milestone: 'Holder voting on featured submissions' },
+      { stage: 'Growth',   status: 'planned',  milestone: 'BEVO Artists roster and first BEVO album' },
     ],
+
+    risks: [
+      { title: 'Small opening pool', text: 'The price can move sharply both ways. If buyers take 500,000 BEVO, the price reaches 4x launch. If all of it is sold back, it returns to launch level, and people who bought near the top lose most of their money.' },
+      { title: 'Burns do not guarantee gains', text: 'Burning cuts supply but does not create demand, so the price can still fall.' },
+      { title: 'Project discretion', text: 'The project can adjust the timing and size of liquidity releases.' },
+      { title: 'Contract risk', text: 'Token, lock and pool contracts can contain faults, even after an audit.' },
+      { title: 'Delayed liquidity', text: 'A bulk exchange purchase can leave the PancakeSwap pool without new project liquidity for up to three extra years, so its price may stay more volatile.' },
+    ],
+
+    disclaimer: 'Nothing on this site is financial, investment or legal advice. Cryptocurrency carries significant risk, including total loss. BEVO NFT ART TOKEN is a creative project, not a registered security. Do your own research and consult qualified advisors before making any financial decision.',
   },
 
   // ── A message from Bevo (from the whitepaper, in Bevo's words) ────────────

@@ -1,32 +1,16 @@
-[[redirects]]
-  from = "/gallery"
-  to = "/pages/gallery.html"
-  status = 200
+# ─── Netlify settings for bevo.art ─────────────────────────────────────────
 
-[[redirects]]
-  from = "/poetry"
-  to = "/pages/poetry.html"
-  status = 200
+[build]
+  publish = "."
 
-[[redirects]]
-  from = "/music"
-  to = "/pages/music.html"
-  status = 200
+[functions]
+  directory = "netlify/functions"
 
-[[redirects]]
-  from = "/books"
-  to = "/pages/books.html"
-  status = 200
-
+# Short address for the Token page
 [[redirects]]
   from = "/token"
   to = "/pages/token.html"
-  status = 200
-
-[[redirects]]
-  from = "/about"
-  to = "/pages/about.html"
-  status = 200
+  status = 301
 
 [[headers]]
   for = "/*"
