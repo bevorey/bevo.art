@@ -34,7 +34,7 @@
       </a>
 
       <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="#featured"   class="nav-link">Artists</a>
+        <a href="pages/artists.html" class="nav-link">Artists</a>
         <a href="#open-stage" class="nav-link">Open Stage</a>
         <a href="pages/gallery.html" class="nav-link">Gallery</a>
         <a href="pages/token.html"   class="nav-link">Token</a>
@@ -81,29 +81,30 @@
       </div>
     </section>
 
-    <!-- ─── BEVO Artists ──────────────────────────────────────────────────── -->
+    <!-- ─── BEVO Artists: mark, slides and controls in one panel ──────────── -->
     <section id="featured" class="section featured" aria-roledescription="carousel" aria-label="BEVO Artists">
       <div class="container">
-        <div class="spot-head">
-          <p class="section-label">Spotlight</p>
-          <!-- The BEVO Artists mark is the section heading -->
-          <h2 class="artists-mark" id="artists-mark">
-            <span class="sr-only">BEVO Artists</span>
-            <span class="am-script" aria-hidden="true"></span>
-            <span class="am-word" aria-hidden="true">Artists</span>
-          </h2>
-        </div>
-        <div class="spot-stage">
-          <!-- Click either side of the slide to move between artists (mouse and trackpad) -->
-          <button type="button" class="spot-side spot-side-prev" id="spot-side-prev" tabindex="-1" aria-hidden="true"><span>&#8592;</span></button>
-          <div class="spot-track" id="spot-track" tabindex="0"></div>
-          <button type="button" class="spot-side spot-side-next" id="spot-side-next" tabindex="-1" aria-hidden="true"><span>&#8594;</span></button>
-        </div>
-        <div class="spot-foot" id="spot-controls">
-          <button type="button" class="spot-arrow" id="spot-prev" aria-label="Previous artist">&#8592;</button>
-          <div class="spot-names" id="spot-names"></div>
-          <span class="spot-count" id="spot-count" aria-live="polite"></span>
-          <button type="button" class="spot-arrow" id="spot-next" aria-label="Next artist">&#8594;</button>
+        <div class="spot-shell">
+          <div class="spot-head">
+            <h2 class="artists-mark" id="artists-mark">
+              <span class="sr-only">BEVO Artists</span>
+              <span class="am-script" aria-hidden="true"></span>
+              <span class="am-word" aria-hidden="true">Artists</span>
+            </h2>
+          </div>
+          <div class="spot-stage">
+            <!-- Click either side of the slide to move between artists (mouse and trackpad) -->
+            <button type="button" class="spot-side spot-side-prev" id="spot-side-prev" tabindex="-1" aria-hidden="true"><span>&#8592;</span></button>
+            <div class="spot-track" id="spot-track" tabindex="0"></div>
+            <button type="button" class="spot-side spot-side-next" id="spot-side-next" tabindex="-1" aria-hidden="true"><span>&#8594;</span></button>
+          </div>
+          <div class="spot-foot" id="spot-controls">
+            <button type="button" class="spot-arrow" id="spot-prev" aria-label="Previous artist">&#8592;</button>
+            <div class="spot-names" id="spot-names"></div>
+            <span class="spot-count" id="spot-count" aria-live="polite"></span>
+            <button type="button" class="spot-arrow" id="spot-next" aria-label="Next artist">&#8594;</button>
+          </div>
+          <a class="spot-all" href="pages/artists.html">All BEVO Artists</a>
         </div>
       </div>
     </section>

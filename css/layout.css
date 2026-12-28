@@ -384,12 +384,64 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-4);
 }
 
 /* ─── BEVO Artists mark: a small header graphic with an old TV flicker ─── */
 
-.featured { padding-top: var(--space-12); }
+.featured { padding-top: 0; }
+
+/* One panel: the mark, the slides and the controls together.
+   No hard top edge: its background and side lines fade in from the hero. */
+.spot-shell {
+  position: relative;
+  padding: var(--space-8) 0 var(--space-6);
+  background: linear-gradient(180deg, rgba(16, 14, 11, 0) 0, var(--color-bg-raised) 220px);
+}
+.spot-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 240px);
+          mask: linear-gradient(180deg, transparent 0, #000 240px);
+  pointer-events: none;
+}
+.spot-shell .spot-slide { background: none; border: 0; }
+.spot-shell .spot-foot { padding-inline: var(--space-8); }
+
+.spot-all {
+  display: block;
+  width: fit-content;
+  margin: var(--space-6) auto 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-gold);
+  border-bottom: 1px solid var(--color-gold-dim);
+  padding-bottom: 2px;
+}
+.spot-all:hover { border-color: var(--color-gold); }
+
+/* ─── Artists page ───────────────────────────────────────────────────────── */
+
+.artists-page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+.artists-page-head .section-intro { margin-inline: auto; }
+.artists-mark-lg { width: min(300px, 64vw); }
+.artists-mark-lg .am-word { font-size: 1.25rem; }
+
+.artist-list {
+  display: grid;
+  gap: var(--space-8);
+}
+.artist-list .spot-slide { scroll-margin-top: 6rem; }
 
 .artists-mark {
   position: relative;
@@ -767,6 +819,7 @@
 }
 
 @media (max-width: 600px) {
+  .spot-shell .spot-foot { padding-inline: var(--space-4); }
   .spot-foot { grid-template-columns: auto 1fr auto; }
   .spot-names { grid-column: 1 / -1; grid-row: 2; }
   .spot-count { justify-self: center; }

@@ -6,7 +6,12 @@
 [functions]
   directory = "netlify/functions"
 
-# Short addresses for the Gallery, Token and Shop pages
+# Short addresses for the Artists, Gallery, Token and Shop pages
+[[redirects]]
+  from = "/artists"
+  to = "/pages/artists.html"
+  status = 301
+
 [[redirects]]
   from = "/shop"
   to = "/pages/shop.html"

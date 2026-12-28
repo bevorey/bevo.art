@@ -1,5 +1,8 @@
-/* ─── Featured Artists spotlight ──────────────────────────────────────────
-   Renders BEVO.featured from content.js as a swipeable row of slides.
+/* ─── BEVO Artists ────────────────────────────────────────────────────────
+   Renders BEVO.featured from content.js.
+   Home page: a row of slides, one artist at a time.
+   Artists page (<div id="spot-track" data-mode="list">): every artist,
+   one profile after another, with no carousel.
    Touch screens swipe. With a mouse or trackpad, click either side of the
    slide, or use the arrows, artist names or left/right keys in the bar below. It never moves on its own,
    so nobody gets cut off mid-song.
@@ -25,6 +28,9 @@
   if (!track || !window.BEVO || !BEVO.featured || !BEVO.featured.length) return;
 
   const artists  = BEVO.featured;
+  const listMode = track.dataset.mode === 'list';
+  const ROOT = window.BEVO_ROOT || '';
+  const local = p => (!p || /^(https?:)?\/\//.test(p) || p.startsWith('/') ? p : ROOT + p);
   const prevBtn  = document.getElementById('spot-prev');
   const nextBtn  = document.getElementById('spot-next');
   const countEl  = document.getElementById('spot-count');
@@ -64,7 +70,7 @@
       return `
         <div class="work-box work-music">
           ${label}
-          ${w.cover ? `<div class="work-image"><img src="${w.cover}" alt="${w.title} cover" loading="lazy"></div>` : ''}
+          ${w.cover ? `<div class="work-image"><img src="${local(w.cover)}" alt="${w.title} cover" loading="lazy"></div>` : ''}
           <div class="work-head">
             <h4 class="work-title">${w.title}</h4>
             ${w.meta ? `<span class="work-meta">${w.meta}</span>` : ''}
@@ -77,7 +83,7 @@
       return `
         <figure class="work-box work-art">
           ${label}
-          <div class="work-image"><img src="${w.src}" alt="${w.title}" loading="lazy"></div>
+          <div class="work-image"><img src="${local(w.src)}" alt="${w.title}" loading="lazy"></div>
           <figcaption>
             <h4 class="work-title">${w.title}</h4>
             ${w.caption ? `<p class="work-caption">${w.caption}</p>` : ''}
@@ -101,7 +107,7 @@
   track.innerHTML = artists.map((a, i) => `
     <article class="spot-slide" id="spot-${a.id}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${artists.length}: ${a.name}">
       <div class="spot-id">
-        <img class="spot-avatar" src="${a.avatar}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}">
+        <img class="spot-avatar" src="${local(a.avatar)}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}">
         ${a.sample ? '<span class="spot-sample">Sample</span>' : ''}
         <h3 class="spot-name">${a.name}</h3>
         <p class="spot-mediums">${a.mediums.join(', ')}</p>
@@ -117,6 +123,7 @@
     </article>`).join('');
 
   const slides = [...track.querySelectorAll('.spot-slide')];
+  if (listMode) return; // Artists page: no carousel controls
 
   // ── Navigation ────────────────────────────────────────────────────────
   if (namesEl && slides.length > 1) {
