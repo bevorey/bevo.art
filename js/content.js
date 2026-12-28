@@ -252,6 +252,14 @@ window.BEVO = {
       spotifyEmbed: 'https://open.spotify.com/embed/artist/4mF9PGVr6woqdnAS30mKvW?utm_source=generator&theme=0',
     },
     {
+      id: 'bevo-art-community-is-coming', type: 'video', artist: 'Bevo Rey',
+      category: 'film',
+      title:   'BEVO Art Community is coming',
+      meta:    'Premiered Oct 16, 2026',
+      line:    'What is your art?',
+      youtube: 'l4XdD2qBNtY',      // the part after watch?v= ; the thumbnail comes from YouTube
+    },
+    {
       id: 'sample-low-tide', type: 'music', artist: 'Kairo Wynter', sample: true,
       category: 'single', genre: 'Dancehall',
       title: 'Low Tide',
