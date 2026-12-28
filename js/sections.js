@@ -40,7 +40,7 @@
             const [x, y] = spots[i];
             const tile = `
               <rect class="reach-tile" x="${x - 52}" y="${y - 52}" width="104" height="104"/>
-              <svg x="${x - 20}" y="${y - 32}" width="40" height="40" viewBox="0 0 24 24"><path class="reach-logo" d="${p.path}"/></svg>
+              <svg x="${x - 20}" y="${y - 32}" width="40" height="40" viewBox="0 0 24 24"><path class="reach-logo" d="${(B.icons || {})[p.icon] || p.path || ''}"/></svg>
               <text class="reach-name" x="${x}" y="${y + 30}" text-anchor="middle">${p.name}</text>`;
             return p.url ? `<a href="${p.url}" target="_blank" rel="noopener" aria-label="BEVO on ${p.name}" class="reach-link">${tile}</a>` : `<g>${tile}</g>`;
           }).join('')}
@@ -105,6 +105,10 @@
     const links = [
       ['Spotify',     s.spotify],
       ['Apple Music', s.apple],
+      ['X',           s.x],
+      ['TikTok',      s.tiktok],
+      ['YouTube',     s.youtube],
+      ['Discord',     s.discord],
       ['Telegram',    s.telegram],
       ['Whitepaper',  B.site && B.site.whitepaper && (window.BEVO_ROOT || '') + B.site.whitepaper],
     ].filter(([, url]) => url);

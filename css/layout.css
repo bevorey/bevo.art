@@ -606,7 +606,33 @@
   min-width: 0;
 }
 
-/* Artist identity */
+/* Artist identity: links sit as icons at the bottom of the profile */
+.spot-id { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.spot-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-8);
+}
+.spot-crumbs a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border-mid);
+  color: var(--color-text-mid);
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+.spot-crumbs a.is-text { width: auto; padding-inline: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+.spot-crumbs svg { width: 17px; height: 17px; fill: currentColor; }
+.spot-crumbs a:hover, .spot-crumbs a:focus-visible { color: var(--color-gold); border-color: var(--color-gold-dim); }
+
+/* Music in a work box: the gallery's cover tile */
+.work-music-tile { position: relative; aspect-ratio: 16 / 7; }
+.work-music-tile .gt-cover-title { font-size: clamp(3.5rem, 7vw, 6rem); }
+.spot-works-2 .work-music-tile { aspect-ratio: 4 / 3; }
+.work-open:hover .gt-play { transform: scale(1.08); }
 .spot-avatar {
   width: 168px;
   height: 168px;

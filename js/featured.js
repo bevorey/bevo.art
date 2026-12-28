@@ -66,13 +66,15 @@
     let body = '';
 
     if (it.type === 'music') {
-      body = it.appleEmbed
-        ? `${open(head)}
-           <iframe class="work-player" src="${esc(it.appleEmbed)}" height="175" loading="lazy"
-             allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-             sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
-             title="${esc(it.title)} by ${esc(it.artist)}"></iframe>`
-        : open(`${it.cover ? `<div class="work-image"><img src="${esc(local(it.cover))}" alt="" loading="lazy"></div>` : ''}${head}`);
+      // Same tile as the gallery: cover (or title and tracks) with a play button; plays in the viewer
+      const PLAY = '<span class="gt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>';
+      body = open(`<div class="work-image work-music-tile">
+          ${it.cover
+            ? `<img src="${esc(local(it.cover))}" alt="" loading="lazy">`
+            : `<div class="gt-cover"><span class="gt-cover-title">${esc(it.title)}</span>
+                 ${it.tracks ? `<ol class="gt-cover-tracks">${it.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`}
+          ${PLAY}
+        </div>${head}`);
     } else if (it.type === 'art') {
       body = open(`<div class="work-image"><img src="${esc(local(it.src))}" alt="" loading="lazy"></div>
         <h4 class="work-title">${esc(it.title)}</h4>
@@ -110,8 +112,12 @@
         <p class="spot-mediums">${a.mediums.join(', ')}</p>
         <p class="spot-bio">${a.bio}</p>
         ${a.links && a.links.length ? `
-          <div class="spot-links">
-            ${a.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
+          <div class="spot-crumbs">
+            ${a.links.map(l => {
+              const path = l.icon && (BEVO.icons || {})[l.icon];
+              return `<a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on ${esc(l.label)}" title="${esc(l.label)}"${path ? '' : ' class="is-text"'}>${path
+                ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>` : esc(l.label)}</a>`;
+            }).join('')}
           </div>` : ''}
       </div>
       ${(w => `<div class="spot-works spot-works-${Math.min(w.length, 3)}" data-seq="${esc(w.map(it => it.id).join(','))}">
