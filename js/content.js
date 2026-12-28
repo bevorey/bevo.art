@@ -198,15 +198,50 @@ window.BEVO = {
   // The first six show on the home page; the Gallery page shows them all.
   // sample: true marks placeholder work by the sample artists in Featured.
   // Remove those entries (and the sample artists) before launch.
+  // Gallery menus. Each item's category (and, for music, genre) picks where it shows.
+  // label: the menu entry; one: what a single item is called on its tile.
+  galleryMenu: {
+    music: [
+      { key: 'single',       label: 'Singles',               one: 'Single' },
+      { key: 'ep',           label: 'EPs',                   one: 'EP' },
+      { key: 'album',        label: 'Albums',                one: 'Album' },
+      { key: 'remix',        label: 'Remixes',               one: 'Remix' },
+      { key: 'instrumental', label: 'Instrumentals & beats', one: 'Instrumental' },
+      { key: 'live',         label: 'Live & sessions',       one: 'Live' },
+    ],
+    genres: ['Dancehall', 'Reggae', 'Soca', 'Afrobeats', 'Hip-hop', 'R&B', 'Gospel', 'Electronic', 'Ambient', 'Jazz', 'Classical'],
+    visuals: [
+      { key: 'painting',     label: 'Paintings',             one: 'Painting' },
+      { key: 'illustration', label: 'Illustration',          one: 'Illustration' },
+      { key: 'digital',      label: 'Digital art',           one: 'Digital art' },
+      { key: 'photography',  label: 'Photography',           one: 'Photograph' },
+      { key: 'collage',      label: 'Collage & mixed media', one: 'Collage' },
+      { key: 'gif',          label: 'GIFs & animation',      one: 'Animation' },
+      { key: 'short',        label: 'Shorts',                one: 'Short' },
+      { key: 'music-video',  label: 'Music videos',          one: 'Music video' },
+      { key: 'film',         label: 'Film',                  one: 'Film' },
+    ],
+    writing: [
+      { key: 'poem',         label: 'Poems',                 one: 'Poem' },   // add form: 'Sonnet' (etc.) to an item to tag the kind of poem
+      { key: 'lyrics',       label: 'Lyrics',                one: 'Lyrics' },
+      { key: 'story',        label: 'Short stories',         one: 'Short story' },
+      { key: 'essay',        label: 'Essays',                one: 'Essay' },
+      { key: 'book',         label: 'Books',                 one: 'Book' },   // chapters live inside the book
+      { key: 'spoken-word',  label: 'Spoken word',           one: 'Spoken word' },
+    ],
+  },
+
   gallery: [
     {
       id: 'silence-is-not-free', type: 'art', artist: 'Bevo Rey',
+      category: 'digital',
       title: 'Silence Is Not Free',
       src:   'images/freeart.png',
       line:  'They covered the mouth and called it safety. The art remained.',
     },
     {
       id: '35', type: 'music', artist: 'Bevo Rey',
+      category: 'single',
       title:      '35',
       meta:       'Single, 2026',
       tracks:     ['Invisible', 'Guard Your Heart', 'Turquoise Dream'],
@@ -218,23 +253,27 @@ window.BEVO = {
     },
     {
       id: 'sample-low-tide', type: 'music', artist: 'Kairo Wynter', sample: true,
+      category: 'single', genre: 'Dancehall',
       title: 'Low Tide',
       meta:  'Single, 2026',
       cover: 'images/sample-kairo-low-tide.jpg',
     },
     {
       id: 'fractured', type: 'art', artist: 'Bevo Rey',
+      category: 'painting',
       title: 'Fractured',
       src:   'images/art-watercolor.jpg',
       line:  'The face behind the frame knows which mirror lies.',
     },
     {
       id: 'sample-salt-letters', type: 'writing', artist: 'Theo Vance', sample: true,
+      category: 'story',
       title: 'Salt Letters',
       text: ['My mother wrote to the sea every Sunday.', 'It never wrote back,', 'but it kept the letters.'],
     },
     {
       id: 'sample-blue-hour-bloom', type: 'art', artist: 'Selah Moss', sample: true,
+      category: 'painting',
       title: 'Blue Hour Bloom',
       src:   'images/sample-selah-blooms.jpg',
       line:  'Watercolour and ink on paper.',
@@ -243,67 +282,92 @@ window.BEVO = {
     // ── Gallery page only from here ──
     {
       id: 'stone-and-light', type: 'writing', artist: 'Bevo Rey',
+      category: 'poem',
       title: 'Stone and Light',
       text: ['Rise above the noise,', 'arms wide as the horizon.', 'Stone holds the light', 'long after the sun has gone.'],
     },
     {
       id: 'ascension', type: 'art', artist: 'Bevo Rey',
+      category: 'digital',
       title: 'Ascension',
       src:   'images/art-figure.png',
       line:  'Arms wide as the horizon. Stone holds the light.',
     },
     {
       id: 'sample-broken-planes', type: 'art', artist: 'Selah Moss', sample: true,
+      category: 'collage',
       title: 'Broken Planes',
       src:   'images/sample-selah-planes.jpg',
       line:  'Digital collage.',
     },
     {
       id: 'caribbean-frequency', type: 'writing', artist: 'Bevo Rey',
+      category: 'poem',
       title: 'Caribbean Frequency',
       text: ['The island does not hurry.', 'It arrives exactly when it means to,', '', 'salt and certainty.'],
     },
     {
       id: 'classical-frequency', type: 'art', artist: 'Bevo Rey',
+      category: 'digital',
       title: 'Classical Frequency',
       src:   'images/art-david.jpg',
       line:  'Even marble chews gum.',
     },
     {
       id: 'sample-low-tide-lyric', type: 'writing', artist: 'Kairo Wynter', sample: true,
+      category: 'lyrics',
       title: 'Low Tide (lyric)',
       text: ['The water pulls back slow,', 'like it knows I have to go.'],
     },
     {
       id: 'tribal-memory', type: 'art', artist: 'Bevo Rey',
+      category: 'illustration',
       title: 'Tribal Memory',
       src:   'images/tribal-pattern.jpg',
       line:  'These lines were drawn before language.',
     },
     {
       id: 'sample-harbour-hymn', type: 'writing', artist: 'Theo Vance', sample: true,
+      category: 'poem',
       title: 'Harbour Hymn',
       text: ['We sang to the boats', 'as if they could hear us,', '', 'and some of them came home.'],
     },
     {
       id: 'sample-night-current', type: 'art', artist: 'Kairo Wynter', sample: true,
+      category: 'digital',
       title: 'Night Current',
       src:   'images/sample-kairo-night-current.jpg',
       line:  'Cover art for the Low Tide single.',
     },
     {
       id: 'sample-what-the-water-keeps', type: 'writing', artist: 'Selah Moss', sample: true,
+      category: 'poem',
       title: 'What the Water Keeps',
       text: ['I paint with more water than colour.', 'What runs off the page', 'is part of the picture too.'],
     },
     {
       id: 'sample-harbour-at-dusk', type: 'art', artist: 'Theo Vance', sample: true,
+      category: 'photography',
       title: 'Harbour at Dusk',
       src:   'images/sample-theo-harbour.jpg',
       line:  'Photograph from the Salt Letters series.',
     },
     {
+      id: 'sample-the-leaving-season', type: 'writing', artist: 'Theo Vance', sample: true,
+      category: 'book',
+      title: 'The Leaving Season',
+      meta:  'Short novel, 3 chapters so far',
+      text:  ['Every family on the island', 'keeps one suitcase packed.'],
+      // A book holds its chapters; they open in order inside the viewer
+      chapters: [
+        { title: 'The Suitcase', text: ['Every family on the island keeps one suitcase packed.', 'Ours lived under my grandmother\u2019s bed, and nobody was allowed to say whose it was.'] },
+        { title: 'Ferry Day', text: ['The ferry came on Thursdays.', 'On Thursdays the whole village found a reason to be near the jetty.'] },
+        { title: 'Letters Home', text: ['My brother wrote every week the first year.', 'The second year he sent money instead, which my mother said was the same thing, and was not.'] },
+      ],
+    },
+    {
       id: 'the-token-and-the-song', type: 'writing', artist: 'Bevo Rey',
+      category: 'poem',
       title: 'The Token and the Song',
       text: ['They said art had no price.', 'We gave it a contract address.'],
     },

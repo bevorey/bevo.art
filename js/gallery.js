@@ -20,15 +20,19 @@
   const E = window.BEVO_ENGAGE;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Filters match the hero: music · visuals · writing. Visuals covers art and video.
+  // Top filters match the hero: music · visuals · writing. Visuals covers art and video.
   const TYPES = [
     { key: 'all',     label: 'All',     types: null },
     { key: 'music',   label: 'Music',   types: ['music'] },
     { key: 'visuals', label: 'Visuals', types: ['art', 'video'] },
     { key: 'writing', label: 'Writing', types: ['writing'] },
   ];
-  const inFilter = (f, type) => { const t = TYPES.find(x => x.key === f); return !t || !t.types || t.types.includes(type); };
   const TYPE_LABEL = { music: 'Music', art: 'Visuals', writing: 'Writing', video: 'Video' };
+  const MENU = BEVO.galleryMenu || {};
+  const topOf = it => it.type === 'music' ? 'music' : it.type === 'writing' ? 'writing' : 'visuals';
+  const catOf = it => (MENU[topOf(it)] || []).find(c => c.key === it.category);
+  // What the tile calls the item: "Single", "Painting", "Poem", "Poem · Sonnet"
+  const kindOf = it => { const c = catOf(it); return (c ? c.one : TYPE_LABEL[it.type]) + (it.form ? ` \u00b7 ${it.form}` : ''); };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const compact = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
@@ -52,19 +56,123 @@
   const ytThumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
   const posterOf = it => local(it.poster || it.cover) || (it.youtube ? ytThumb(it.youtube) : '');
 
-  // ── Filters ───────────────────────────────────────────────────────────
-  let filter = 'all';
+  // ── Filters, menus and sort ───────────────────────────────────────────
+  // state: top type, then one category or one genre inside it
+  const state = { top: 'all', cat: null, genre: null, sort: 'curated' };
+  const SORTS = [
+    { key: 'curated', label: 'Curated' },
+    { key: 'likes',   label: 'Most liked' },
+    { key: 'views',   label: 'Most viewed' },
+  ];
+
+  function matches(it, st = state) {
+    const t = TYPES.find(x => x.key === st.top);
+    if (t && t.types && !t.types.includes(it.type)) return false;
+    if (st.cat && it.category !== st.cat) return false;
+    if (st.genre && it.genre !== st.genre) return false;
+    return true;
+  }
+  const countFor = st => items.filter(it => matches(it, { top: 'all', cat: null, genre: null, ...st })).length;
+
+  function menuFor(t) {
+    const cats = MENU[t.key];
+    if (!cats) return '';
+    const opt = (st, label) => {
+      const n = countFor(st);
+      return `<button type="button" class="gf-opt" data-st='${esc(JSON.stringify(st))}'${n ? '' : ' data-empty'}>${esc(label)}<span class="gf-n">${n}</span></button>`;
+    };
+    return `<div class="gf-menu" id="gf-menu-${t.key}" hidden>
+      ${opt({ top: t.key }, `All ${t.label.toLowerCase()}`)}
+      <p class="gf-group">${t.key === 'music' ? 'Format' : 'Kind'}</p>
+      ${cats.map(c => opt({ top: t.key, cat: c.key }, c.label)).join('')}
+      ${t.key === 'music' && MENU.genres ? `<p class="gf-group">Genre</p>
+        ${MENU.genres.map(g => opt({ top: 'music', genre: g }, g)).join('')}` : ''}
+    </div>`;
+  }
+
+  let menuOpen = null;
+  function closeMenus() {
+    if (!filtersEl) return;
+    filtersEl.querySelectorAll('.gf-menu').forEach(m => m.hidden = true);
+    filtersEl.querySelectorAll('[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    menuOpen = null;
+  }
+  function toggleMenu(key) {
+    const was = menuOpen;
+    closeMenus();
+    if (was === key) return;
+    const m = filtersEl.querySelector(`#gf-menu-${key}`);
+    if (!m) return;
+    m.hidden = false;
+    filtersEl.querySelector(`[aria-controls="gf-menu-${key}"]`).setAttribute('aria-expanded', 'true');
+    menuOpen = key;
+  }
+
+  function paintFilters() {
+    if (!filtersEl) return;
+    filtersEl.querySelectorAll('[data-f]').forEach(b => {
+      const on = b.dataset.f === state.top;
+      b.setAttribute('aria-pressed', String(on));
+      const t = TYPES.find(x => x.key === b.dataset.f);
+      const sub = on && (state.cat ? (MENU[t.key] || []).find(c => c.key === state.cat).label : state.genre);
+      b.querySelector('.gf-label').textContent = sub ? `${t.label} \u00b7 ${sub}` : t.label;
+      b.querySelector('.gf-n').textContent = on ? tiles.filter(x => !x.hidden).length : countFor({ top: t.key });
+    });
+    filtersEl.querySelectorAll('[data-st]').forEach(o => {
+      const st = JSON.parse(o.dataset.st);
+      o.setAttribute('aria-pressed', String(st.top === state.top && (st.cat || null) === state.cat && (st.genre || null) === state.genre));
+    });
+    const sl = filtersEl.querySelector('[data-sort-label]');
+    if (sl) sl.textContent = SORTS.find(x => x.key === state.sort).label;
+    filtersEl.querySelectorAll('[data-sort]').forEach(o => o.setAttribute('aria-pressed', String(o.dataset.sort === state.sort)));
+  }
+
   if (grid && filtersEl) {
-    filtersEl.innerHTML = TYPES.map(t => {
-      const n = items.filter(i => inFilter(t.key, i.type)).length;
-      return `<button type="button" class="gf-btn" data-f="${t.key}" aria-pressed="${t.key === 'all'}">${t.label}<span class="gf-n">${n}</span></button>`;
-    }).join('');
+    const caret = '<svg class="gf-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>';
+    filtersEl.innerHTML = `
+      <div class="gf-row">
+        ${TYPES.map(t => `
+          <div class="gf-item">
+            <button type="button" class="gf-btn" data-f="${t.key}" aria-pressed="${t.key === 'all'}"${MENU[t.key] ? ` aria-expanded="false" aria-controls="gf-menu-${t.key}"` : ''}>
+              <span class="gf-label">${t.label}</span><span class="gf-n"></span>${MENU[t.key] ? caret : ''}
+            </button>
+            ${menuFor(t)}
+          </div>`).join('')}
+      </div>
+      <div class="gf-item gf-sort">
+        <button type="button" class="gf-sort-btn" aria-expanded="false" aria-controls="gf-menu-sort">Sort: <span data-sort-label>Curated</span>${caret}</button>
+        <div class="gf-menu gf-menu-right" id="gf-menu-sort" hidden>
+          ${SORTS.map(o => `<button type="button" class="gf-opt" data-sort="${o.key}">${o.label}</button>`).join('')}
+        </div>
+      </div>`;
+
     filtersEl.addEventListener('click', e => {
-      const b = e.target.closest('[data-f]');
-      if (!b) return;
-      filter = b.dataset.f;
-      filtersEl.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      applyFilter();
+      const top = e.target.closest('[data-f]');
+      if (top) {
+        const changed = state.top !== top.dataset.f || state.cat || state.genre;
+        Object.assign(state, { top: top.dataset.f, cat: null, genre: null });
+        if (changed) applyFilter();
+        if (MENU[top.dataset.f]) toggleMenu(top.dataset.f); else closeMenus();
+        return;
+      }
+      const opt = e.target.closest('[data-st]');
+      if (opt) {
+        const st = JSON.parse(opt.dataset.st);
+        Object.assign(state, { top: st.top, cat: st.cat || null, genre: st.genre || null });
+        closeMenus();
+        applyFilter();
+        return;
+      }
+      if (e.target.closest('.gf-sort-btn')) { toggleMenu('sort'); return; }
+      const so = e.target.closest('[data-sort]');
+      if (so) { state.sort = so.dataset.sort; closeMenus(); applySort(); }
+    });
+    document.addEventListener('click', e => { if (menuOpen && !filtersEl.contains(e.target)) closeMenus(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menuOpen) {
+        const key = menuOpen; closeMenus();
+        const b = filtersEl.querySelector(`[aria-controls="gf-menu-${key}"]`); if (b) b.focus();
+      }
     });
   }
 
@@ -97,8 +205,8 @@
 
   if (grid) grid.innerHTML = items.map((it, i) => `
     <article class="gt gt-${it.type}" data-i="${i}" data-type="${it.type}">
-      <button type="button" class="gt-open" aria-label="Open ${esc(it.title)}, ${TYPE_LABEL[it.type]} by ${esc(it.artist)}">
-        <div class="gt-media">${media(it)}<span class="gt-tags"><span class="gt-type">${TYPE_LABEL[it.type]}</span>${it.sample ? '<span class="gt-type gt-sample">Sample</span>' : ''}</span></div>
+      <button type="button" class="gt-open" aria-label="Open ${esc(it.title)}, ${esc(kindOf(it))} by ${esc(it.artist)}">
+        <div class="gt-media">${media(it)}<span class="gt-tags"><span class="gt-type">${esc(kindOf(it))}</span>${it.sample ? '<span class="gt-type gt-sample">Sample</span>' : ''}</span></div>
       </button>
       <div class="gt-foot">
         <div class="gt-meta">
@@ -119,14 +227,42 @@
     if (!grid) return;
     let shown = 0;
     tiles.forEach(t => {
-      const on = inFilter(filter, t.dataset.type);
+      const on = matches(items[+t.dataset.i]);
       t.hidden = !on;
       if (on) shown++;
     });
     empty.hidden = shown > 0;
-    empty.textContent = 'Nothing here yet.';
+    empty.textContent = 'Nothing here yet. New work arrives through the Open Stage.';
+    paintFilters();
+  }
+
+  // Curated keeps the order in content.js; the others use live likes and views
+  function applySort() {
+    if (!grid) return;
+    const score = t => {
+      if (state.sort === 'curated' || !E) return 0;
+      const c = E.get(items[+t.dataset.i].id);
+      return state.sort === 'likes' ? c.likes : c.views;
+    };
+    [...tiles].sort((a, b) => (score(b) - score(a)) || (a.dataset.i - b.dataset.i))
+      .forEach(t => grid.insertBefore(t, empty));
+    tiles.splice(0, tiles.length, ...grid.querySelectorAll('.gt'));
+    paintFilters();
   }
   applyFilter();
+
+  // ── Stats: works, artists, views, likes ───────────────────────────────
+  const statsEl = document.getElementById('gallery-stats');
+  function paintStats() {
+    if (!statsEl) return;
+    const on = E && E.online;
+    const sum = k => ALL.reduce((n, it) => n + (E ? E.get(it.id)[k] : 0), 0);
+    const stat = (n, label) => `<div class="gs-stat"><span class="gs-n">${n}</span><span class="gs-l">${label}</span></div>`;
+    statsEl.innerHTML = stat(ALL.length, 'Works')
+      + stat(new Set(ALL.map(it => it.artist)).size, 'Artists')
+      + (on ? stat(compact(sum('views')), 'Views') + stat(compact(sum('likes')), 'Likes') : '');
+  }
+  paintStats();
 
   // ── Counts ────────────────────────────────────────────────────────────
   function paintCounts(id) {
@@ -150,6 +286,8 @@
 
   if (E) {
     E.onChange(paintCounts);
+    let statRaf = 0;
+    E.onChange(() => { cancelAnimationFrame(statRaf); statRaf = requestAnimationFrame(() => { paintStats(); if (state.sort !== 'curated') applySort(); }); });
     // Every item on the page: gallery tiles and BEVO Artists works alike
     const ids = [...new Set([...document.querySelectorAll('[data-like]')].map(b => b.dataset.like))];
     ids.forEach(paintCounts);
@@ -195,6 +333,13 @@
              title="${esc(it.title)} by ${esc(it.artist)}"></iframe>`
         : it.cover ? `<img class="vw-img" src="${esc(local(it.cover))}" alt="${esc(it.title)} cover">` : media(it);
     }
+    if (it.type === 'writing' && it.chapters && it.chapters.length) {
+      // A book: its chapters, in order, one at a time
+      return `<div class="vw-words vw-book">
+        <ol class="vw-chapters">${it.chapters.map((c, n) => `<li><button type="button" data-ch="${n}" aria-pressed="${n === 0}">${esc(c.title)}</button></li>`).join('')}</ol>
+        <div class="vw-chapter" data-chapter></div>
+      </div>`;
+    }
     if (it.type === 'writing') {
       return `<div class="vw-words">${(it.text || []).map(l => l ? `<p>${esc(l)}</p>` : '<p class="gt-gap"></p>').join('')}</div>`;
     }
@@ -229,8 +374,9 @@
     current = id;
     dlg.dataset.type = it.type;
     stage.innerHTML = stageFor(it);
+    if (it.chapters) showChapter(it, 0);
     info.innerHTML = `
-      <p class="vw-type">${TYPE_LABEL[it.type]}${it.meta ? `, ${esc(it.meta)}` : ''}${it.sample ? ' \u00b7 Sample artist' : ''}</p>
+      <p class="vw-type">${esc(kindOf(it))}${it.genre ? ` \u00b7 ${esc(it.genre)}` : ''}${it.meta ? `, ${esc(it.meta)}` : ''}${it.sample ? ' \u00b7 Sample artist' : ''}</p>
       <h3 class="vw-title" id="vw-title">${esc(it.title)}</h3>
       <p class="vw-artist">${artistName(it)}</p>
       ${it.line ? `<p class="vw-line">\u201c${esc(it.line)}\u201d</p>` : ''}
@@ -248,6 +394,19 @@
     // Keep keyboard focus on the viewer, not inside an embedded player
     dlg.querySelector('[data-vw="close"]').focus();
   }
+
+  function showChapter(it, n) {
+    const c = it.chapters[n];
+    const box = stage.querySelector('[data-chapter]');
+    if (!c || !box) return;
+    box.innerHTML = `<h4 class="vw-chapter-title"><span>Chapter ${n + 1}</span>${esc(c.title)}</h4>
+      ${(c.text || []).map(l => l ? `<p>${esc(l)}</p>` : '<p class="gt-gap"></p>').join('')}`;
+    stage.querySelectorAll('[data-ch]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ch === n)));
+  }
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('[data-ch]');
+    if (b && byId[current]) showChapter(byId[current], +b.dataset.ch);
+  });
 
   function step(d) {
     const next = seq[seq.indexOf(current) + d];
