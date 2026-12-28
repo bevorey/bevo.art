@@ -614,7 +614,7 @@
   gap: var(--space-2);
   margin-top: var(--space-6);
 }
-.spot-crumbs a {
+.spot-crumb {
   display: grid;
   place-items: center;
   width: 40px;
@@ -623,9 +623,41 @@
   color: var(--color-text-mid);
   transition: color var(--dur-fast), border-color var(--dur-fast);
 }
-.spot-crumbs a.is-text { width: auto; padding-inline: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+.spot-crumb.is-text { width: auto; padding-inline: var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); }
+.spot-crumb.is-off { opacity: 0.45; cursor: default; }
 .spot-crumbs svg { width: 17px; height: 17px; fill: currentColor; }
-.spot-crumbs a:hover, .spot-crumbs a:focus-visible { color: var(--color-gold); border-color: var(--color-gold-dim); }
+a.spot-crumb:hover, a.spot-crumb:focus-visible { color: var(--color-gold); border-color: var(--color-gold-dim); }
+
+/* Music without a Spotify player: a bar the same size as the player */
+.work-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 152px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--color-bg-card);
+}
+.work-bar-cover { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.work-bar-blank { display: grid; place-items: center; background: var(--color-bg-raised); color: var(--color-gold); font-size: 2.5rem; }
+.work-bar-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.work-bar-title { font-size: var(--text-xl); color: var(--color-text); }
+.work-bar-artist { font-size: var(--text-sm); font-style: italic; color: var(--color-text-mid); }
+.work-bar-play {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: var(--color-gold); color: var(--color-bg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.work-bar-play svg { width: 20px; height: 20px; fill: currentColor; margin-left: 2px; }
+.work-open:hover .work-bar-play { transform: scale(1.08); }
+@media (max-width: 500px) {
+  .work-bar { height: auto; }
+  .work-bar-cover { width: 72px; height: 72px; }
+}
+
+/* The wide top box stays short, like the music player on Bevo Rey's slide */
+.spot-works-3 > :first-child .work-image { aspect-ratio: 21 / 8; }
 
 /* Music in a work box: the gallery's cover tile */
 .work-music-tile { position: relative; aspect-ratio: 16 / 7; }

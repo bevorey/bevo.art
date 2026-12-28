@@ -73,13 +73,12 @@
            <iframe class="work-player" src="${esc(it.spotifyEmbed)}" height="152" loading="lazy"
              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
              title="${esc(it.title)} by ${esc(it.artist)} on Spotify"></iframe>`
-        : open(`<div class="work-image work-music-tile">
-          ${it.cover
-            ? `<img src="${esc(local(it.cover))}" alt="" loading="lazy">`
-            : `<div class="gt-cover"><span class="gt-cover-title">${esc(it.title)}</span>
-                 ${it.tracks ? `<ol class="gt-cover-tracks">${it.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`}
-          ${PLAY}
-        </div>${head}`);
+        // No Spotify player yet: a bar the same size as the player, opening the viewer
+        : `${head}${open(`<div class="work-bar">
+            ${it.cover ? `<img class="work-bar-cover" src="${esc(local(it.cover))}" alt="" loading="lazy">` : `<span class="work-bar-cover work-bar-blank">${esc(it.title)}</span>`}
+            <span class="work-bar-text"><span class="work-bar-title">${esc(it.title)}</span><span class="work-bar-artist">${esc(it.artist)}</span></span>
+            <span class="work-bar-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg></span>
+          </div>`)}`;
     } else if (it.type === 'art') {
       body = open(`<div class="work-image"><img src="${esc(local(it.src))}" alt="" loading="lazy"></div>
         <h4 class="work-title">${esc(it.title)}</h4>
@@ -120,8 +119,12 @@
           <div class="spot-crumbs">
             ${a.links.map(l => {
               const path = l.icon && (BEVO.icons || {})[l.icon];
-              return `<a href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on ${esc(l.label)}" title="${esc(l.label)}"${path ? '' : ' class="is-text"'}>${path
-                ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>` : esc(l.label)}</a>`;
+              const inner = path ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>` : esc(l.label);
+              const cls = path ? '' : ' is-text';
+              // No url yet (sample artists): the icon shows but isn't a link
+              return l.url
+                ? `<a class="spot-crumb${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on ${esc(l.label)}" title="${esc(l.label)}">${inner}</a>`
+                : `<span class="spot-crumb is-off${cls}" role="img" aria-label="${esc(l.label)} (not linked yet)" title="${esc(l.label)}">${inner}</span>`;
             }).join('')}
           </div>` : ''}
       </div>
