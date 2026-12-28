@@ -9,12 +9,6 @@
 (function () {
   const mark = document.getElementById('artists-mark');
   if (!mark) return;
-  // Hold the orbiting point still for visitors who prefer less motion
-  const orbit = mark.querySelector('.am-orbit');
-  if (orbit && orbit.pauseAnimations && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    orbit.pauseAnimations();
-    orbit.setCurrentTime(3);
-  }
   if (!('IntersectionObserver' in window)) return;
   mark.classList.add('is-waiting');
   const io = new IntersectionObserver(([e]) => {

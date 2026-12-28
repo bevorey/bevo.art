@@ -384,94 +384,78 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-8);
 }
 
-/* ─── BEVO Artists mark ──────────────────────────────────────────────────── */
+/* ─── BEVO Artists mark: a small header graphic with an old TV flicker ─── */
 
-.featured { overflow-x: clip; }
+.featured { padding-top: var(--space-12); }
 
 .artists-mark {
   position: relative;
-  width: min(340px, 72vw);
-  margin: var(--space-12) 0 var(--space-6);
+  width: min(210px, 52vw);
+  margin: var(--space-3) 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* The BevO script, flat cream */
+/* The BevO script: cream, with scan lines and a rolling band inside the letters */
 .am-script {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 745 / 363;
-  /* a gold glint layered over flat cream */
   background:
-    linear-gradient(100deg, transparent 42%, rgba(222, 188, 120, 0.95) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat,
+    linear-gradient(180deg, transparent 0, rgba(10, 8, 6, 0.45) 5%, rgba(10, 8, 6, 0.45) 8%, transparent 13%) 0 -60% / 100% 300% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(10, 8, 6, 0.32) 2px 3px),
     var(--color-text);
   -webkit-mask: url('../images/bevo-script-mask.png') center / contain no-repeat;
           mask: url('../images/bevo-script-mask.png') center / contain no-repeat;
 }
 
 .am-word {
-  position: relative;
-  margin-top: var(--space-4);
-  padding-left: 0.6em; /* balances the tracking after the last letter */
+  margin-top: var(--space-3);
+  padding-left: 0.55em; /* balances the tracking after the last letter */
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-size: 0.95rem;
   font-weight: 300;
-  letter-spacing: 0.6em;
+  letter-spacing: 0.55em;
   text-transform: uppercase;
   color: var(--color-text);
   line-height: 1;
 }
 
-/* Spotlight behind the script */
-.am-light {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  width: 150%;
-  aspect-ratio: 1.6;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(200, 180, 140, 0.16), rgba(200, 180, 140, 0.05) 55%, transparent);
-  pointer-events: none;
-}
-
-/* Faint orbit with one travelling point, as on the coin */
-.am-orbit {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: 136%;
-  translate: -50% -50%;
-  overflow: visible;
-  pointer-events: none;
-}
-.am-orbit path { fill: none; stroke: var(--color-border-mid); stroke-width: 1; }
-.am-dot { fill: var(--color-gold); }
-
 @media (prefers-reduced-motion: no-preference) {
-  .am-light  { animation: am-drift 14s ease-in-out infinite alternate; }
-  .am-script { animation: am-glint 8s ease-in-out infinite 2.5s; }
+  .artists-mark.is-in { animation: am-flicker 7s linear infinite 1.2s; }
+  .artists-mark.is-in .am-script { animation: am-roll 11s linear infinite 2s; }
 }
-@keyframes am-drift {
-  0%   { transform: translateX(-9%) scale(0.94); opacity: 0.75; }
-  50%  { opacity: 1; }
-  100% { transform: translateX(9%) scale(1.06); opacity: 0.8; }
+
+/* Mostly steady, then a short uneven stutter, like an old set warming up */
+@keyframes am-flicker {
+  0%, 58%, 100% { opacity: 1;    transform: none;            filter: none; }
+  60%           { opacity: 0.55; transform: translateX(1px);  filter: brightness(1.35) contrast(1.2); }
+  61%           { opacity: 1;    transform: none; }
+  62.5%         { opacity: 0.25; transform: translateX(-1px); }
+  63.5%         { opacity: 0.9;  transform: none;             filter: brightness(1.2); }
+  65%           { opacity: 0.6;  transform: translateX(1px); }
+  66%           { opacity: 1;    transform: none;             filter: none; }
+  82%           { opacity: 1; }
+  82.6%         { opacity: 0.7; }
+  83.2%         { opacity: 1; }
 }
-@keyframes am-glint {
-  0%        { background-position: 130% 0, 0 0; }
-  16%, 100% { background-position: -30% 0, 0 0; }
+
+/* A brighter band drifting down through the letters, now and then */
+@keyframes am-roll {
+  0%, 55%   { background-position: 0 -60%, 0 0, 0 0; }
+  85%, 100% { background-position: 0 140%, 0 0, 0 0; }
 }
 
 /* Fade up once, the first time it scrolls into view */
 @media (prefers-reduced-motion: no-preference) {
   .artists-mark.is-waiting > span { opacity: 0; transform: translateY(8px); }
   .artists-mark.is-in .am-script { transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
-  .artists-mark.is-in .am-word   { transition: opacity 0.9s var(--ease-out) 0.35s, transform 0.9s var(--ease-out) 0.35s; }
+  .artists-mark.is-in .am-word   { transition: opacity 0.9s var(--ease-out) 0.3s, transform 0.9s var(--ease-out) 0.3s; }
 }
 
 /* Bar under the slide: arrows, artist names, counter */
