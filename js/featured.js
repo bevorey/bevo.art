@@ -5,6 +5,20 @@
    so nobody gets cut off mid-song.
 ──────────────────────────────────────────────────────────────────────── */
 
+// BEVO Artists mark: draw it in once, the first time it scrolls into view
+(function () {
+  const mark = document.getElementById('artists-mark');
+  if (!mark || !('IntersectionObserver' in window)) return;
+  mark.classList.add('is-waiting');
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    mark.classList.add('is-in');
+    mark.classList.remove('is-waiting');
+    io.disconnect();
+  }, { threshold: 0.6 });
+  io.observe(mark);
+})();
+
 (function () {
   const track = document.getElementById('spot-track');
   if (!track || !window.BEVO || !BEVO.featured || !BEVO.featured.length) return;

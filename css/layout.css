@@ -379,7 +379,86 @@
 
 /* ─── BEVO Artists spotlight ─────────────────────────────────────────────── */
 
-.spot-head { margin-bottom: var(--space-8); }
+.spot-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+/* ─── BEVO Artists mark ──────────────────────────────────────────────────── */
+
+.artists-mark {
+  position: relative;
+  width: min(360px, 100%);
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  flex-shrink: 0;
+}
+
+/* The BevO script, in the same chrome as the coin */
+.am-script {
+  display: block;
+  width: 100%;
+  aspect-ratio: 745 / 363;
+  -webkit-mask: url('../images/bevo-script-mask.png') center / contain no-repeat;
+          mask: url('../images/bevo-script-mask.png') center / contain no-repeat;
+  background:
+    linear-gradient(100deg, transparent 40%, rgba(240, 210, 150, 0.95) 50%, transparent 60%) 130% 0 / 260% 100% no-repeat,
+    linear-gradient(172deg, #ffffff 0%, #f1f1f1 34%, #a9a9a9 58%, #e9e9e9 82%, #ffffff 100%);
+}
+
+.am-swash {
+  width: 92%;
+  height: 30px;
+  margin-top: -8px;
+  justify-self: start;
+  overflow: visible;
+}
+.am-swash path {
+  fill: var(--color-gold);
+  clip-path: inset(0 0 0 0);
+}
+
+.am-word {
+  margin-top: -6px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.62em;
+  margin-right: -0.62em; /* tracking hangs past the last letter; pull it back flush */
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+.am-media {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-faint);
+}
+
+/* Draw in once when it scrolls into view */
+@media (prefers-reduced-motion: no-preference) {
+  .artists-mark.is-waiting .am-swash { clip-path: inset(0 100% 0 0); }
+  .artists-mark.is-waiting .am-word,
+  .artists-mark.is-waiting .am-media { opacity: 0; transform: translateY(6px); }
+  .artists-mark.is-in .am-swash { clip-path: inset(0 0 0 0); transition: clip-path 1.2s var(--ease-out) 0.15s; }
+  .artists-mark.is-in .am-word  { transition: opacity 0.6s var(--ease-out) 0.9s, transform 0.6s var(--ease-out) 0.9s; }
+  .artists-mark.is-in .am-media { transition: opacity 0.6s var(--ease-out) 1.1s, transform 0.6s var(--ease-out) 1.1s; }
+  .artists-mark.is-in .am-script { animation: am-glint 1.4s var(--ease-out) 1.2s both; }
+}
+@keyframes am-glint {
+  from { background-position: 130% 0, 0 0; }
+  to   { background-position: -30% 0, 0 0; }
+}
+
+@media (max-width: 760px) {
+  .spot-head { flex-direction: column-reverse; align-items: flex-start; gap: var(--space-6); }
+  .artists-mark { width: min(240px, 70%); justify-items: start; }
+  .am-word, .am-media { justify-self: end; }
+}
 
 /* Bar under the slide: arrows, artist names, counter */
 .spot-foot {
