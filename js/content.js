@@ -36,7 +36,7 @@ window.BEVO = {
     ],
   },
 
-  // ── Featured Artists (spotlight after the hero) ───────────────────────────
+  // ── BEVO Artists (spotlight after the hero) ───────────────────────────
   // One entry per artist, shown in order. Each artist has up to three works,
   // shown side by side: type 'music', 'art' or 'writing'.
   //   music:   spotifyEmbed (optional player) or cover/links for a simple card
@@ -47,7 +47,7 @@ window.BEVO = {
     {
       id:      'bevo-rey',
       name:    'Bevo Rey',
-      avatar:  'images/bevo-logo-silver.png',
+      avatar:  'images/bevo-coin.png',
       mediums: ['Music', 'Art', 'Writing'],
       bio:     'Musician, poet and digital artist, and the founder of BEVO. Every image and song starts as words.',
       links: [

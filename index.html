@@ -7,10 +7,10 @@
   <meta name="description" content="BEVO.Art is an artist community tokenizing art. We create and curate music, visuals and writing, powered by Web3.">
   <meta property="og:title" content="BEVO — What is your art?">
   <meta property="og:description" content="BEVO.Art is an artist community tokenizing art. We create and curate music, visuals and writing, powered by Web3.">
-  <meta property="og:image" content="images/bevo-logo-silver.png">
+  <meta property="og:image" content="images/bevo-coin.png">
   <meta name="theme-color" content="#0a0806">
 
-  <link rel="icon" type="image/png" href="images/bevo-logo-silver.png">
+  <link rel="icon" type="image/png" href="images/bevo-coin.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
       </a>
 
       <nav id="nav-links" class="nav-links" aria-label="Main navigation">
-        <a href="#featured"   class="nav-link">Featured</a>
+        <a href="#featured"   class="nav-link">Artists</a>
         <a href="#open-stage" class="nav-link">Open Stage</a>
         <a href="pages/gallery.html" class="nav-link">Gallery</a>
         <a href="pages/token.html"   class="nav-link">Token</a>
@@ -81,23 +81,26 @@
       </div>
     </section>
 
-    <!-- ─── Featured Artists ──────────────────────────────────────────────── -->
-    <section id="featured" class="section featured" aria-roledescription="carousel" aria-label="Featured artists">
+    <!-- ─── BEVO Artists ──────────────────────────────────────────────────── -->
+    <section id="featured" class="section featured" aria-roledescription="carousel" aria-label="BEVO Artists">
       <div class="container">
         <div class="spot-head">
-          <div>
-            <p class="section-label">Spotlight</p>
-            <h2 class="section-title">Featured Artists</h2>
-            <div class="section-rule"></div>
-          </div>
-          <div class="spot-controls" id="spot-controls">
-            <span class="spot-count" id="spot-count" aria-live="polite"></span>
-            <button type="button" class="spot-arrow" id="spot-prev" aria-label="Previous artist">&#8592;</button>
-            <button type="button" class="spot-arrow" id="spot-next" aria-label="Next artist">&#8594;</button>
-          </div>
+          <p class="section-label">Spotlight</p>
+          <h2 class="section-title">BEVO Artists</h2>
+          <div class="section-rule"></div>
         </div>
-        <div class="spot-track" id="spot-track" tabindex="0"></div>
-        <div class="spot-names" id="spot-names"></div>
+        <div class="spot-stage">
+          <!-- Click either side of the slide to move between artists (mouse and trackpad) -->
+          <button type="button" class="spot-side spot-side-prev" id="spot-side-prev" tabindex="-1" aria-hidden="true"><span>&#8592;</span></button>
+          <div class="spot-track" id="spot-track" tabindex="0"></div>
+          <button type="button" class="spot-side spot-side-next" id="spot-side-next" tabindex="-1" aria-hidden="true"><span>&#8594;</span></button>
+        </div>
+        <div class="spot-foot" id="spot-controls">
+          <button type="button" class="spot-arrow" id="spot-prev" aria-label="Previous artist">&#8592;</button>
+          <div class="spot-names" id="spot-names"></div>
+          <span class="spot-count" id="spot-count" aria-live="polite"></span>
+          <button type="button" class="spot-arrow" id="spot-next" aria-label="Next artist">&#8594;</button>
+        </div>
       </div>
     </section>
 
@@ -232,7 +235,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-logo">
-        <img src="images/bevo-logo-silver.png" alt="BEVO" width="32" height="32">
+        <img src="images/bevo-coin.png" alt="BEVO" width="32" height="32">
         <img src="images/bevo-wordmark.png" alt="BevO" height="22" class="footer-wordmark">
       </div>
       <nav class="footer-links" id="footer-links" aria-label="Footer navigation"></nav>

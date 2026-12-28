@@ -377,27 +377,76 @@
   margin-top: var(--space-6);
 }
 
-/* ─── Featured Artists spotlight ─────────────────────────────────────────── */
+/* ─── BEVO Artists spotlight ─────────────────────────────────────────────── */
 
-.spot-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-6);
-  margin-bottom: var(--space-8);
-}
+.spot-head { margin-bottom: var(--space-8); }
 
-.spot-controls {
-  display: flex;
+/* Bar under the slide: arrows, artist names, counter */
+.spot-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
 }
+.spot-foot[hidden] { display: none; }
 
 .spot-count {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-text-mid);
-  margin-right: var(--space-3);
+  white-space: nowrap;
+}
+
+.spot-stage { position: relative; }
+
+/* Click either side of the slide to move. Only for mouse and trackpad. */
+.spot-side { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .spot-stage .spot-track {
+    overflow-x: hidden;
+    overscroll-behavior-x: auto;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) {
+  .spot-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-mid);
+    transition: color var(--dur-fast), background var(--dur-mid) var(--ease-out);
+  }
+  .spot-side-prev { left: 0;  background: linear-gradient(90deg, rgba(200, 180, 140, 0), rgba(200, 180, 140, 0)); }
+  .spot-side-next { right: 0; }
+  .spot-side span {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border-mid);
+    background: rgba(10, 8, 6, 0.75);
+    font-size: var(--text-lg);
+    opacity: 0;
+    transform: translateX(var(--nudge, 0));
+    transition: opacity var(--dur-mid) var(--ease-out), transform var(--dur-mid) var(--ease-out), border-color var(--dur-fast);
+  }
+  .spot-side-prev span { --nudge: 6px; }
+  .spot-side-next span { --nudge: -6px; }
+  .spot-stage:hover .spot-side:not(:disabled) span { opacity: 0.55; transform: none; }
+  .spot-side:hover:not(:disabled) { color: var(--color-gold); }
+  .spot-side-prev:hover:not(:disabled) { background: linear-gradient(90deg, rgba(200, 180, 140, 0.08), transparent); }
+  .spot-side-next:hover:not(:disabled) { background: linear-gradient(270deg, rgba(200, 180, 140, 0.08), transparent); }
+  .spot-side:hover:not(:disabled) span { opacity: 1; border-color: var(--color-gold); }
+  .spot-side:disabled { cursor: default; }
+
+  /* Keep the slide's content clear of the click zones */
+  .spot-stage .spot-slide { padding-inline: 5.5rem; }
 }
 
 .spot-arrow {
@@ -598,12 +647,11 @@
   margin-top: var(--space-3);
 }
 
-/* Artist names under the track: jump straight to anyone */
+/* Artist names in the bar: jump straight to anyone */
 .spot-names {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-6);
-  margin-top: var(--space-6);
 }
 .spot-name-btn {
   font-size: var(--text-lg);
@@ -628,7 +676,9 @@
 }
 
 @media (max-width: 600px) {
-  .spot-head { flex-direction: column; align-items: flex-start; }
+  .spot-foot { grid-template-columns: auto 1fr auto; }
+  .spot-names { grid-column: 1 / -1; grid-row: 2; }
+  .spot-count { justify-self: center; }
   .spot-works-2,
   .spot-works-3 { grid-template-columns: 1fr; }
   .spot-slide { padding: var(--space-4); }

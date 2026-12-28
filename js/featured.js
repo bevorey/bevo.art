@@ -1,7 +1,7 @@
 /* ─── Featured Artists spotlight ──────────────────────────────────────────
    Renders BEVO.featured from content.js as a swipeable row of slides.
-   Swipe on touch screens, scroll sideways on trackpads, or use the arrows,
-   the artist names, or the left/right keys. It never moves on its own,
+   Touch screens swipe. With a mouse or trackpad, click either side of the
+   slide, or use the arrows, artist names or left/right keys in the bar below. It never moves on its own,
    so nobody gets cut off mid-song.
 ──────────────────────────────────────────────────────────────────────── */
 
@@ -15,6 +15,8 @@
   const countEl  = document.getElementById('spot-count');
   const namesEl  = document.getElementById('spot-names');
   const controls = document.getElementById('spot-controls');
+  const sidePrev = document.getElementById('spot-side-prev');
+  const sideNext = document.getElementById('spot-side-next');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const pad = n => String(n).padStart(2, '0');
@@ -111,7 +113,7 @@
       b.addEventListener('click', () => go(+b.dataset.i)));
   }
 
-  if (slides.length < 2 && controls) controls.hidden = true;
+  if (slides.length < 2) [controls, sidePrev, sideNext].forEach(el => el && (el.hidden = true));
 
   let current = 0;
 
@@ -138,6 +140,8 @@
     if (countEl) countEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
     if (prevBtn) prevBtn.disabled = current === 0;
     if (nextBtn) nextBtn.disabled = current === slides.length - 1;
+    if (sidePrev) sidePrev.disabled = current === 0;
+    if (sideNext) sideNext.disabled = current === slides.length - 1;
     if (namesEl) namesEl.querySelectorAll('button').forEach((b, i) => {
       b.classList.toggle('is-active', i === current);
       b.setAttribute('aria-current', i === current ? 'true' : 'false');
@@ -152,6 +156,8 @@
 
   prevBtn && prevBtn.addEventListener('click', () => go(current - 1));
   nextBtn && nextBtn.addEventListener('click', () => go(current + 1));
+  sidePrev && sidePrev.addEventListener('click', () => go(current - 1));
+  sideNext && sideNext.addEventListener('click', () => go(current + 1));
 
   track.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
