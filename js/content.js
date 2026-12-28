@@ -5,7 +5,7 @@ window.BEVO = {
   site: {
     name:        'BEVO',
     domain:      'bevo.art',
-    description: 'BEVO is an artist community tokenizing art. We curate music, visuals and writing, powered by Web3 tools and the BEVO Token.',
+    description: 'BEVO.Art is an artist community tokenizing art. We create and curate music, visuals and writing, powered by Web3.',
     whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
     tokenPage:   'pages/token.html',
     galleryPage: 'pages/gallery.html',

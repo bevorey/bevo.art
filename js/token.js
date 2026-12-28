@@ -20,6 +20,34 @@
   const tokenPage = local(BEVO.site && BEVO.site.tokenPage);
   const short = a => a.slice(0, 6) + '\u2026' + a.slice(-4);
 
+
+  // ── Coin illustration ─────────────────────────────────────────────────
+  // The BEVO coin, with an engraved inscription and reeded edge around it.
+  const R = 176, C = 2 * Math.PI * R;
+  const inscription = `${F.int(T.maxSupply)} BEVO \u00b7 FIXED SUPPLY \u00b7 ZERO TAX \u00b7 BSC \u00b7 `;
+  const ticks = Array.from({ length: 96 }, (_, i) => {
+    const a = (i / 96) * 2 * Math.PI, r1 = 152, r2 = i % 8 === 0 ? 162 : 158;
+    return `<line x1="${(200 + r1 * Math.cos(a)).toFixed(1)}" y1="${(200 + r1 * Math.sin(a)).toFixed(1)}" x2="${(200 + r2 * Math.cos(a)).toFixed(1)}" y2="${(200 + r2 * Math.sin(a)).toFixed(1)}"/>`;
+  }).join('');
+  const coin = `
+    <figure class="tk-coin" aria-hidden="true">
+      <div class="tk-coin-texture" style="background-image:url('${local('images/tribal-pattern.jpg')}')"></div>
+      <div class="tk-coin-halo"></div>
+      <svg class="tk-coin-rings" viewBox="0 0 400 400">
+        <defs><path id="tk-coin-arc" d="M200,200 m-${R},0 a${R},${R} 0 1,1 ${2 * R},0 a${R},${R} 0 1,1 -${2 * R},0"/></defs>
+        <circle class="tk-coin-orbit" cx="200" cy="200" r="196"/>
+        <g class="tk-coin-ticks">${ticks}</g>
+        <g class="tk-coin-spin">
+          <text class="tk-coin-text"><textPath href="#tk-coin-arc" textLength="${(C - 8).toFixed(0)}" lengthAdjust="spacing">${inscription}${inscription}</textPath></text>
+        </g>
+        <g class="tk-coin-travel"><circle class="tk-coin-dot" cx="200" cy="4" r="3.5"/></g>
+      </svg>
+      <div class="tk-coin-face">
+        <img src="${local('images/bevo-coin.png')}" alt="" width="640" height="640" loading="lazy">
+        <span class="tk-coin-shine" style="-webkit-mask-image:url('${local('images/bevo-coin-mark.png')}');mask-image:url('${local('images/bevo-coin-mark.png')}')"></span>
+      </div>
+    </figure>`;
+
   // ── Pieces ────────────────────────────────────────────────────────────
   const facts = `
     <dl class="tk-facts">
@@ -64,12 +92,15 @@
   // ── Landing: summary ──────────────────────────────────────────────────
   if (!full) {
     el.innerHTML = `
-      <div class="section-header">
-        <p class="section-label">For holders and investors</p>
-        <h2 class="section-title">${T.symbol}</h2>
-        <div class="section-rule"></div>
-        <p class="token-lead">A fixed-supply, zero-tax token on ${T.chain}. Supply follows a published plan: locked reserves, yearly releases, and the burn of any BEVO the pool does not need.</p>
-        <p class="token-motto">Clean by design. Deflationary by discipline.</p>
+      <div class="section-header tk-hero">
+        <div>
+          <p class="section-label">For holders and investors</p>
+          <h2 class="section-title">${T.symbol}</h2>
+          <div class="section-rule"></div>
+          <p class="token-lead">A fixed-supply, zero-tax token on ${T.chain}. Supply follows a published plan: locked reserves, yearly releases, and the burn of any BEVO the pool does not need.</p>
+          <p class="token-motto">Clean by design. Deflationary by discipline.</p>
+        </div>
+        ${coin}
       </div>
       ${facts}
       ${contract}
@@ -90,10 +121,15 @@
 
     el.innerHTML = `
       <header class="tk-page-head">
-        <p class="section-label">For holders and investors</p>
-        <h1 class="tk-page-title">${T.symbol}</h1>
-        <p class="token-lead">${T.name}: a fixed-supply, zero-tax ${T.standard} token on ${T.chain}, traded on ${T.dex}. Every token is accounted for from day one.</p>
-        <p class="token-motto">Clean by design. Deflationary by discipline.</p>
+        <div class="tk-hero">
+          <div>
+            <p class="section-label">For holders and investors</p>
+            <h1 class="tk-page-title">${T.symbol}</h1>
+            <p class="token-lead">${T.name}: a fixed-supply, zero-tax ${T.standard} token on ${T.chain}, traded on ${T.dex}. Every token is accounted for from day one.</p>
+            <p class="token-motto">Clean by design. Deflationary by discipline.</p>
+          </div>
+          ${coin}
+        </div>
         ${facts}
         ${contract}
         ${status}
