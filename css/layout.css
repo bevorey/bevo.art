@@ -389,7 +389,7 @@
 
 /* ─── BEVO Artists mark: a small header graphic with an old TV flicker ─── */
 
-.featured { padding-top: 0; }
+.featured { padding-top: var(--space-12); }
 
 /* One panel: the mark, the slides and the controls together.
    No hard top edge: its background and side lines fade in from the hero. */
