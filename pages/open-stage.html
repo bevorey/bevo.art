@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Open Stage · BEVO</title>
+  <meta name="description" content="Submit your music, visuals or writing to the BEVO Open Stage. Featured artists are minted a verified BEVO Artist NFT, and each featured work is minted and linked to it.">
+  <meta property="og:title" content="The Open Stage · BEVO">
+  <meta property="og:description" content="A launchpad for music, art and writing, anchored to $BEVO on Binance Smart Chain.">
+  <meta property="og:image" content="../images/bevo-coin.png">
+  <meta name="theme-color" content="#0a0806">
+
+  <link rel="icon" type="image/png" href="../images/bevo-coin.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+
+<body class="page-stage">
+
+  <!-- ─── Navigation ──────────────────────────────────────────────────────── -->
+  <header id="nav" class="nav">
+    <div class="container nav-inner">
+
+      <a href="../index.html" class="nav-logo" aria-label="BEVO home">
+        <img class="nav-logo-wordmark" src="../images/bevo-wordmark.png" alt="BevO" height="38">
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="artists.html" class="nav-link">Artists</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="open-stage.html" class="nav-link" aria-current="page">Open Stage</a>
+        <a href="token.html" class="nav-link">Token</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="../docs/BEVO_Whitepaper_v2.4.pdf" class="nav-cta" target="_blank" rel="noopener">Whitepaper</a>
+      </nav>
+
+      <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="section page-head stage stage-page">
+      <div class="container">
+        <header class="stage-page-head">
+          <p class="section-label">The Open Stage</p>
+          <h1 class="stage-title">Become a BEVO&nbsp;Artist</h1>
+          <div id="stage-intro-text" class="stage-intro-text"></div>
+        </header>
+        <div class="stage-layout">
+          <div class="stage-intro">
+            <ol id="stage-steps" class="stage-steps" data-detail="true"></ol>
+          </div>
+        <!-- Netlify collects these submissions: Site > Forms in your Netlify dashboard -->
+        <form
+          class="stage-form"
+          id="artist-form"
+          name="bevo-artists"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="company"
+        >
+          <input type="hidden" name="form-name" value="bevo-artists">
+          <p class="hidden-field"><label>Leave this empty <input name="company"></label></p>
+
+          <h3>Join the list</h3>
+          <p class="stage-status" id="stage-status"></p>
+
+          <div class="field">
+            <label for="f-name">Name or artist name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-type">What do you make?</label>
+            <select id="f-type" name="type" required>
+              <option value="" disabled selected>Choose one</option>
+              <option>Music</option>
+              <option>Video and moving art</option>
+              <option>Digital art</option>
+              <option>Writing</option>
+              <option>More than one</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-link">Link to your work <span class="field-optional">(optional)</span></label>
+            <input id="f-link" name="link" type="url" placeholder="https://">
+          </div>
+
+          <button type="submit" class="btn btn-gold">Join the list</button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="stage-nft" class="stage-nft"></div>
+        <div class="gallery-more">
+          <a href="artists.html" class="btn btn-gold">Meet the BEVO Artists</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ─── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <img src="../images/bevo-coin.png" alt="BEVO" width="32" height="32">
+        <img src="../images/bevo-wordmark.png" alt="BevO" height="22" class="footer-wordmark">
+      </div>
+      <nav class="footer-links" id="footer-links" aria-label="Footer navigation"></nav>
+      <p class="footer-copy" id="footer-year">© bevo.art</p>
+    </div>
+    <div class="container"><p class="footer-legal" id="footer-legal"></p></div>
+  </footer>
+
+  <!-- ─── Scripts ───────────────────────────────────────────────────────── -->
+  <script>window.BEVO_ROOT = '../';</script>
+  <script src="../js/content.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/sections.js"></script>
+  <script src="../js/form.js"></script>
+  </body>
+</html>

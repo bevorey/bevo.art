@@ -9,6 +9,7 @@ window.BEVO = {
     whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
     tokenPage:   'pages/token.html',
     galleryPage: 'pages/gallery.html',
+    openStagePage: 'pages/open-stage.html',
     shopPage:    'pages/shop.html',
   },
 
@@ -123,14 +124,34 @@ window.BEVO = {
   openStage: {
     intro: [
       'BEVO was never meant to stop with me. In 2021, artists from all over sent us their work, and that door opens again.',
-      'Anyone can submit music, video, digital art and writing they’ve created. Featured works are put on display and promoted on BEVO, and songs can eventually be added to a BEVO album. BEVO holders help decide who is featured next.',
+      'Anyone can submit music, video, digital art and writing they’ve created. Featured works are put on display and promoted on BEVO, minted as NFTs linked to a verified artist NFT, and songs can eventually be added to a BEVO album. BEVO holders help decide who is featured next.',
     ],
+    // Shown on the home page (title + text) and the Open Stage page (+ detail)
     steps: [
-      { title: 'Submit your work',       text: 'Send a song, video, artwork or piece of writing you created.' },
-      { title: 'Get featured',           text: 'Selected work is put on display and promoted on BEVO.' },
-      { title: 'Holders vote',           text: '$BEVO holders help decide who is featured next.' },
-      { title: 'Become a BEVO Artist',   text: 'Featured artists join the roster and the Featured Artists spotlight. Songs can land on a BEVO album.' },
+      { title: 'Submit your work', text: 'Send a song, video, artwork or piece of writing you created.',
+        detail: 'Music, visuals (images, paintings, videos and shorts) and writing are all welcome. Submit through the Open Stage form once it opens.' },
+      { title: 'Get featured', text: 'Selected work is put on display and promoted on BEVO.',
+        detail: 'Featured work goes into the Gallery and in front of the BEVO community.' },
+      { title: 'Holders vote', text: '$BEVO holders help decide who is featured next.',
+        detail: 'The people who hold $BEVO help choose which artists and works get the spotlight.' },
+      { title: 'Minted and verified', text: 'You get a verified BEVO Artist NFT, and each featured work is minted and linked to it.',
+        detail: 'Your artist NFT is your verified identity on BEVO. Every featured work is minted as its own NFT, linked to yours, so anyone can confirm it is really your work.' },
+      { title: 'Become a BEVO Artist', text: 'Featured artists join the roster and the Featured Artists spotlight. Songs can land on a BEVO album.',
+        detail: 'You join the BEVO Artists roster and the Featured Artists spotlight, and songs can be added to a BEVO album.' },
     ],
+    // Open Stage page: how artists and works are minted and verified
+    nft: {
+      label: 'Minted and verified',
+      title: 'Every artist and every work, on chain',
+      intro: 'When you become a BEVO Artist, your identity and your work are minted as NFTs on BNB Smart Chain. Anyone can check on chain that a work really comes from you.',
+      cards: [
+        { tag: 'Artist NFT', title: 'Your verified identity',
+          text: 'Each BEVO Artist is minted one artist NFT. It is your mark on BEVO: proof that you are a verified BEVO Artist, held in your own wallet.' },
+        { tag: 'Work NFTs', title: 'Each featured work, minted',
+          text: 'Every featured song, visual or piece of writing is minted as its own NFT and linked to your artist NFT, so its origin can always be traced back to you.' },
+      ],
+      note: 'Minting opens with the Open Stage in the Growth stage. Full terms for ownership, sales and royalties will be published before minting begins.',
+    },
     status: 'Submissions open in the Growth stage of the roadmap. Join the list and you’ll hear first.',
   },
 

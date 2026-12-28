@@ -986,6 +986,85 @@
   .stage-form { position: static; }
 }
 
+.stage-more {
+  display: inline-block;
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  border-bottom: 1px solid var(--color-gold-dim);
+  padding-bottom: 0.25em;
+}
+.stage-more:hover { color: var(--color-text); border-color: var(--color-text); }
+
+/* ─── Open Stage page ──────────────────────────────────────────────────── */
+.stage-page-head { max-width: 60ch; }
+.stage-page-head .stage-title { margin-top: var(--space-3); }
+.stage-page .stage-layout { margin-top: var(--space-12); }
+.stage-page .stage-steps { margin-top: 0; }
+
+.stage-nft {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--space-8) var(--space-16);
+  align-items: center;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-raised);
+  padding: clamp(var(--space-6), 5vw, var(--space-12));
+}
+.nft-intro {
+  font-size: var(--text-lg);
+  color: var(--color-text-mid);
+  line-height: 1.75;
+  margin-top: var(--space-6);
+  max-width: 46ch;
+}
+.nft-diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+.nft-links path { fill: none; stroke: var(--color-gold-dim); stroke-width: 1; stroke-dasharray: 3 5; }
+.nft-pulse { fill: var(--color-gold); }
+.nft-artist-ring { fill: none; stroke: var(--color-gold-dim); stroke-width: 1; }
+.nft-work { fill: var(--color-bg); stroke: var(--color-border-mid); stroke-width: 1; }
+.nft-work-t { fill: var(--color-text); font-family: var(--font-display); font-size: 17px; font-style: italic; }
+.nft-cap { fill: var(--color-text-mid); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; }
+.nft-cards {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.nft-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: var(--space-6);
+}
+.nft-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-gold-dim);
+}
+.nft-card h3 {
+  font-size: var(--text-2xl);
+  font-weight: 300;
+  color: var(--color-text);
+  margin-top: var(--space-2);
+  line-height: 1.2;
+}
+.nft-card p:last-child { color: var(--color-text-mid); margin-top: var(--space-3); line-height: 1.7; }
+.nft-note {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+  font-style: italic;
+}
+@media (max-width: 900px) {
+  .stage-nft { grid-template-columns: 1fr; }
+  .nft-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .nft-pulse { display: none; } }
+
+
 /* ─── Gallery: one grid for music, art, writing and video ───────────────── */
 
 .gallery-head {
