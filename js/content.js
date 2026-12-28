@@ -6,7 +6,7 @@ window.BEVO = {
     name:        'BEVO',
     domain:      'bevo.art',
     description: 'BEVO.Art is an artist community tokenizing art. We create and curate music, visuals and writing, powered by Web3.',
-    whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
+    whitepaper:  'docs/BEVO_Whitepaper_v2.8.pdf',
     tokenPage:   'pages/token.html',
     galleryPage: 'pages/gallery.html',
     openStagePage: 'pages/open-stage.html',
