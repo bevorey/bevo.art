@@ -167,6 +167,23 @@
   transition: transform 0s linear 1.6s;
 }
 
+/* YouTube slide: the player covers the hero like an image would, and can't be clicked */
+.hero-carousel { container-type: size; }
+.hero-yt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  height: max(100cqh, 56.25cqw);
+  transform: translate(-50%, -50%) scale(1.12);  /* trims YouTube's edge overlays */
+  border: 0;
+  pointer-events: none;
+  filter: brightness(var(--dim, 0.5)) saturate(0.85);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out) 0.6s;
+}
+.hero-slide-yt.is-playing .hero-yt { opacity: 1; }
+
 /* Slow drift on still images only */
 .hero-slide.is-active img.hero-slide-media {
   transform: scale(1.1);
