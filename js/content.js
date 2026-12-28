@@ -5,7 +5,7 @@ window.BEVO = {
   site: {
     name:        'BEVO',
     domain:      'bevo.art',
-    description: 'BEVO is an art community that launches music, art and writing. It opens the stage to everyone, and $BEVO holders decide who becomes the next big artist and which works get featured.',
+    description: 'BEVO is an artist community tokenizing art. We curate music, visuals and writing, powered by Web3 tools and the BEVO Token.',
     whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
     tokenPage:   'pages/token.html',
   },
@@ -133,7 +133,7 @@ window.BEVO = {
   },
 
   // ── Gallery: music, art, writing and video in one grid ────────────────────
-  // Shown in this order. Visitors can filter by type.
+  // Shown in this order. Visitors filter by Music, Visuals (art and video) or Writing.
   //
   // id:   permanent and unique, lowercase letters, numbers and dashes.
   //       Likes and views are stored against it, so never change an id

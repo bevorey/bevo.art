@@ -1,4 +1,4 @@
-/* ─── Gallery: music, art, writing and video in one grid ──────────────────
+/* ─── Gallery: music, visuals and writing in one grid ─────────────────────
    Renders BEVO.gallery from content.js. Filters narrow the grid by type.
    Clicking a tile opens it full size in a viewer (with the player for
    music and video). Likes and views come from js/engage.js.
@@ -13,14 +13,15 @@
   const E = window.BEVO_ENGAGE;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Filters match the hero: music · visuals · writing. Visuals covers art and video.
   const TYPES = [
-    { key: 'all',     label: 'All' },
-    { key: 'music',   label: 'Music' },
-    { key: 'art',     label: 'Art' },
-    { key: 'writing', label: 'Writing' },
-    { key: 'video',   label: 'Video' },
+    { key: 'all',     label: 'All',     types: null },
+    { key: 'music',   label: 'Music',   types: ['music'] },
+    { key: 'visuals', label: 'Visuals', types: ['art', 'video'] },
+    { key: 'writing', label: 'Writing', types: ['writing'] },
   ];
-  const TYPE_LABEL = { music: 'Music', art: 'Art', writing: 'Writing', video: 'Video' };
+  const inFilter = (f, type) => { const t = TYPES.find(x => x.key === f); return !t || !t.types || t.types.includes(type); };
+  const TYPE_LABEL = { music: 'Music', art: 'Visuals', writing: 'Writing', video: 'Video' };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const compact = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
@@ -38,7 +39,7 @@
   let filter = 'all';
   if (filtersEl) {
     filtersEl.innerHTML = TYPES.map(t => {
-      const n = t.key === 'all' ? items.length : items.filter(i => i.type === t.key).length;
+      const n = items.filter(i => inFilter(t.key, i.type)).length;
       return `<button type="button" class="gf-btn" data-f="${t.key}" aria-pressed="${t.key === 'all'}">${t.label}<span class="gf-n">${n}</span></button>`;
     }).join('');
     filtersEl.addEventListener('click', e => {
@@ -100,12 +101,12 @@
   function applyFilter() {
     let shown = 0;
     tiles.forEach(t => {
-      const on = filter === 'all' || t.dataset.type === filter;
+      const on = inFilter(filter, t.dataset.type);
       t.hidden = !on;
       if (on) shown++;
     });
     empty.hidden = shown > 0;
-    empty.textContent = filter === 'video' ? 'Videos are coming soon.' : 'Nothing here yet.';
+    empty.textContent = 'Nothing here yet.';
   }
   applyFilter();
 

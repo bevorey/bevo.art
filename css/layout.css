@@ -238,6 +238,15 @@
   flex-wrap: wrap;
 }
 
+/* Primary hero button: solid gold */
+.btn-solid { background: var(--color-gold); color: var(--color-bg); border-color: var(--color-gold); }
+.btn-solid:hover { background: var(--color-gold-bright); border-color: var(--color-gold-bright); color: var(--color-bg); }
+
+@media (max-width: 560px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { justify-content: center; }
+}
+
 /* ─── Carousel controls ──────────────────────────────────────────────────── */
 
 .hero-controls {
