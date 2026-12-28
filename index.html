@@ -85,20 +85,20 @@
     <section id="featured" class="section featured" aria-roledescription="carousel" aria-label="BEVO Artists">
       <div class="container">
         <div class="spot-head">
-          <div>
-            <p class="section-label">Spotlight</p>
-            <h2 class="section-title">BEVO Artists</h2>
-            <div class="section-rule"></div>
-          </div>
-          <!-- BEVO Artists mark: the BevO script, a gold brush stroke, and the sub-brand -->
-          <figure class="artists-mark" id="artists-mark" aria-hidden="true">
-            <span class="am-script"></span>
-            <svg class="am-swash" viewBox="0 0 400 56" preserveAspectRatio="none">
-              <path d="M4 33 C 68 49 148 44 228 30 C 290 20 350 11 396 13 C 352 16 292 26 230 37 C 150 52 70 56 4 33 Z"/>
+          <p class="section-label">Spotlight</p>
+          <!-- The BEVO Artists mark is the section heading -->
+          <h2 class="artists-mark" id="artists-mark">
+            <span class="sr-only">BEVO Artists</span>
+            <span class="am-light" aria-hidden="true"></span>
+            <svg class="am-orbit" viewBox="0 0 460 300" aria-hidden="true">
+              <path id="am-orbit-path" d="M30,150 a200,108 0 1,1 400,0 a200,108 0 1,1 -400,0" transform="rotate(-7 230 150)"/>
+              <circle class="am-dot" r="3.2">
+                <animateMotion dur="20s" repeatCount="indefinite" rotate="0"><mpath href="#am-orbit-path"/></animateMotion>
+              </circle>
             </svg>
-            <span class="am-word">Artists</span>
-            <span class="am-media">music · visuals · writing</span>
-          </figure>
+            <span class="am-script" aria-hidden="true"></span>
+            <span class="am-word" aria-hidden="true">Artists</span>
+          </h2>
         </div>
         <div class="spot-stage">
           <!-- Click either side of the slide to move between artists (mouse and trackpad) -->

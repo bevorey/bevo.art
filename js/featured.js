@@ -8,7 +8,14 @@
 // BEVO Artists mark: draw it in once, the first time it scrolls into view
 (function () {
   const mark = document.getElementById('artists-mark');
-  if (!mark || !('IntersectionObserver' in window)) return;
+  if (!mark) return;
+  // Hold the orbiting point still for visitors who prefer less motion
+  const orbit = mark.querySelector('.am-orbit');
+  if (orbit && orbit.pauseAnimations && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    orbit.pauseAnimations();
+    orbit.setCurrentTime(3);
+  }
+  if (!('IntersectionObserver' in window)) return;
   mark.classList.add('is-waiting');
   const io = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
@@ -63,12 +70,10 @@
       return `
         <div class="work-box work-music">
           ${label}
-          <div class="work-track">
-            ${w.cover ? `<img class="work-cover" src="${w.cover}" alt="" loading="lazy">` : '<div class="work-cover"></div>'}
-            <div>
-              <h4 class="work-title">${w.title}</h4>
-              ${w.meta ? `<span class="work-meta">${w.meta}</span>` : ''}
-            </div>
+          ${w.cover ? `<div class="work-image"><img src="${w.cover}" alt="${w.title} cover" loading="lazy"></div>` : ''}
+          <div class="work-head">
+            <h4 class="work-title">${w.title}</h4>
+            ${w.meta ? `<span class="work-meta">${w.meta}</span>` : ''}
           </div>
           ${links ? `<div class="work-links">${links}</div>` : ''}
         </div>`;
@@ -133,7 +138,9 @@
 
   // Size the track to the slide in view, so short slides don't leave a gap
   function fitHeight() {
-    track.style.height = slides[current].offsetHeight + 'px';
+    // Phones: the track fits the slide in view. Desktop: CSS makes all slides equal.
+    track.style.height = window.matchMedia('(max-width: 900px)').matches
+      ? slides[current].offsetHeight + 'px' : '';
   }
 
   function go(i) {
