@@ -9,6 +9,7 @@ window.BEVO = {
     whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
     tokenPage:   'pages/token.html',
     galleryPage: 'pages/gallery.html',
+    shopPage:    'pages/shop.html',
   },
 
   social: {
@@ -250,6 +251,75 @@ window.BEVO = {
     // { id: 'turquoise-dream-video', type: 'video', artist: 'Bevo Rey', title: 'Turquoise Dream', youtube: 'VIDEO_ID' },
     // { id: 'invisible-short',       type: 'video', artist: 'Bevo Rey', title: 'Invisible', tiktok: 'VIDEO_ID', poster: 'images/freeart.png' },
   ],
+
+  // ── Shop: BEVO Essentials (Shopify) ───────────────────────────────────────
+  // Until the Shopify details are filled in, products show with a waitlist.
+  //   storeUrl:        your store's address, e.g. 'https://shop.bevo.art'
+  //                    (adds a "View in store" link to each product with a handle)
+  //   storeDomain +    from Shopify: Settings > Apps > Develop apps > Storefront API.
+  //   storefrontToken  With both set, each product with a shopifyId gets a real
+  //                    Add to cart button and cart, run by Shopify.
+  // PRICES ARE PROPOSALS: set your own before launch.
+  shop: {
+    name:            'BEVO Essentials',
+    tagline:         'Minimal. Functional. Monochrome.',
+    storeUrl:        '',
+    storeDomain:     '',   // e.g. 'bevo-art.myshopify.com'
+    storefrontToken: '',
+    currency:        'USD',
+    homePicks:       ['track-jacket', 'pullover-hoodie', 'signature-cap'],
+
+    // colours: one entry per colourway; images[0] shows first, images[1] on hover
+    // shopifyId: the product's number in Shopify (from its admin page address)
+    // handle:    the product's address in the store, e.g. 'essential-tee'
+    products: [
+      { id: 'essential-tee', name: 'Essential Tee', price: 350, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/tee-black.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/tee-white.jpg'] },
+        ] },
+      { id: 'signature-polo', name: 'Signature Polo', price: 395, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/polo-black.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/polo-white.jpg'] },
+        ] },
+      { id: 'crewneck', name: 'Crewneck Sweatshirt', price: 450, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/crew-black.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/crew-white.jpg'] },
+        ] },
+      { id: 'pullover-hoodie', name: 'Pullover Hoodie', price: 550, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/hoodie-black.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/hoodie-white.jpg'] },
+        ] },
+      { id: 'zip-hoodie', name: 'Zip Hoodie', price: 595, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/zip-black.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/zip-white.jpg'] },
+        ] },
+      { id: 'track-jacket', name: 'Track Jacket', price: 750, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/track-black.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/track-white.jpg'] },
+        ] },
+      { id: 'signature-cap', name: 'Signature Cap', price: 350, handle: '', shopifyId: '',
+        colours: [
+          { name: 'Black', swatch: '#111', images: ['images/shop/cap-black.jpg', 'images/shop/cap-black-back.jpg'] },
+          { name: 'White', swatch: '#f2f2f2', images: ['images/shop/cap-white.jpg', 'images/shop/cap-white-back.jpg'] },
+        ] },
+    ],
+
+    // Wide tile at the end of the Shop page grid
+    collection: { src: 'images/shop/collection.jpg', caption: 'The full Essentials collection' },
+
+    details: [
+      { src: 'images/shop/detail-label.jpg',  caption: 'Side label' },
+      { src: 'images/shop/detail-sleeve.jpg', caption: 'Sleeve mark' },
+      { src: 'images/shop/detail-zip.jpg',    caption: 'Zip pull' },
+      { src: 'images/shop/detail-neck.jpg',   caption: 'Neck label' },
+    ],
+  },
 
   // ── Token (whitepaper v2.4) ───────────────────────────────────────────────
   // The landing page shows a summary; pages/token.html shows everything.

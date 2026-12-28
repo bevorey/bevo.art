@@ -1719,6 +1719,165 @@
   .dist-table .purpose { display: none; }
 }
 
+/* ─── Shop ───────────────────────────────────────────────────────────────── */
+
+.shop-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12) var(--space-6);
+}
+
+.sp { min-width: 0; display: flex; flex-direction: column; }
+
+/* Studio-lit product photos sit on their own light panel */
+.sp-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #eaeaeb;
+}
+.sp-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.sp-img-alt { opacity: 0; }
+.sp:hover .sp-img-alt { opacity: 1; }
+.sp:hover .sp-img:not(.sp-img-alt) { transform: scale(1.02); }
+
+.sp-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  flex: 1;
+}
+.sp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.sp-name {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+.sp-price {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+.sp-colours { display: flex; align-items: center; gap: var(--space-2); }
+.sp-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-mid);
+  background: var(--color-bg);
+  display: grid;
+  place-items: center;
+}
+.sp-swatch::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.sp-swatch[aria-pressed="true"] { border-color: var(--color-gold); }
+.sp-colour-name {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-mid);
+  margin-left: var(--space-1);
+}
+
+.sp-soon {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.05em;
+  color: var(--color-text-mid);
+  border-bottom: 1px solid transparent;
+  align-self: flex-start;
+}
+.sp-soon:hover { color: var(--color-gold); border-color: var(--color-gold-dim); }
+.sp-cta { margin-top: auto; align-self: flex-start; }
+.sp-buy { margin-top: auto; }
+
+.sp-feature {
+  grid-column: span 2;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sp-feature-media {
+  flex: 1;
+  min-height: 0;
+  background: #e9e9ea;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.sp-feature-media img { width: 100%; height: 100%; object-fit: contain; }
+.sp-feature figcaption {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-mid);
+  padding-top: var(--space-4);
+}
+
+.shop-details-section { padding-top: 0; }
+.shop-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.sp-detail { margin: 0; }
+.sp-detail img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+}
+.sp-detail figcaption {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-mid);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .shop-grid { grid-template-columns: 1fr; }
+  .sp-feature { grid-column: auto; }
+  .sp-feature-media { aspect-ratio: 2 / 1; }
+  .shop-grid-home { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-3); }
+  .shop-grid-home .sp:nth-child(3) { display: none; }
+  .shop-grid-home .sp-name { font-size: var(--text-lg); }
+  .shop-grid-home .sp-row { flex-direction: column; gap: 0; }
+}
+
 /* ─── A message from Bevo ────────────────────────────────────────────────── */
 
 .message-layout {

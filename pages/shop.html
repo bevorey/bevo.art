@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — BEVO Essentials</title>
+  <meta name="description" content="BEVO Essentials: minimal, functional, monochrome apparel carrying the BevO signature.">
+  <meta property="og:title" content="BEVO Essentials">
+  <meta property="og:description" content="A launchpad for music, art and writing, anchored to $BEVO on Binance Smart Chain.">
+  <meta property="og:image" content="../images/bevo-logo-silver.png">
+  <meta name="theme-color" content="#0a0806">
+
+  <link rel="icon" type="image/png" href="../images/bevo-logo-silver.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+
+<body class="page-shop">
+
+  <!-- ─── Navigation ──────────────────────────────────────────────────────── -->
+  <header id="nav" class="nav">
+    <div class="container nav-inner">
+
+      <a href="../index.html" class="nav-logo" aria-label="BEVO home">
+        <img class="nav-logo-wordmark" src="../images/bevo-wordmark.png" alt="BevO" height="38">
+      </a>
+
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#featured"   class="nav-link">Featured</a>
+        <a href="../index.html#open-stage" class="nav-link">Open Stage</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="token.html"   class="nav-link">Token</a>
+        <a href="shop.html"    class="nav-link" aria-current="page">Shop</a>
+        <a href="../docs/BEVO_Whitepaper_v2.4.pdf" class="nav-cta" target="_blank" rel="noopener">Whitepaper</a>
+      </nav>
+
+      <button id="nav-toggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="section page-head">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Apparel collection</p>
+          <h1 class="page-title">BEVO Essentials</h1>
+          <div class="section-rule"></div>
+          <p class="section-intro">Minimal. Functional. Monochrome. The BevO signature on black and white essentials, made to be worn as long as the art lasts.</p>
+        </div>
+        <div id="shop-grid" class="shop-grid"></div>
+      </div>
+    </section>
+
+    <section class="section shop-details-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">In the details</p>
+          <h2 class="section-title">Signed, inside and out</h2>
+          <div class="section-rule"></div>
+        </div>
+        <div id="shop-details" class="shop-details"></div>
+      </div>
+    </section>
+
+    <section class="section stage" id="shop-waitlist">
+      <div class="container stage-layout">
+        <div class="stage-intro">
+          <p class="section-label">Opening soon</p>
+          <h2 class="stage-title">Be first in line</h2>
+          <div class="stage-intro-text">
+            <p>The first run of BEVO Essentials is on its way. Join the waitlist and you’ll hear the moment the shop opens.</p>
+          </div>
+        </div>
+
+        <!-- Netlify collects these: Forms > shop-waitlist in your dashboard -->
+        <form class="stage-form" id="shop-waitlist-form" name="shop-waitlist" method="POST" data-netlify="true" netlify-honeypot="company">
+          <input type="hidden" name="form-name" value="shop-waitlist">
+          <p class="hidden-field"><label>Leave this empty <input name="company"></label></p>
+          <h3>Join the waitlist</h3>
+          <p class="stage-status">One email when the shop opens. Nothing else.</p>
+          <div class="field">
+            <label for="w-email">Email</label>
+            <input id="w-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="w-interest">Most interested in <span class="field-optional">(optional)</span></label>
+            <select id="w-interest" name="interest">
+              <option value="">Anything</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold">Join the waitlist</button>
+          <p class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <img src="../images/bevo-logo-silver.png" alt="BEVO" width="32" height="32">
+        <img src="../images/bevo-wordmark.png" alt="BevO" height="22" class="footer-wordmark">
+      </div>
+      <nav class="footer-links" id="footer-links" aria-label="Footer navigation"></nav>
+      <p class="footer-copy" id="footer-year">© bevo.art</p>
+    </div>
+    <div class="container"><p class="footer-legal" id="footer-legal"></p></div>
+  </footer>
+
+  <!-- ─── Scripts ───────────────────────────────────────────────────────── -->
+  <script>window.BEVO_ROOT = '../';</script>
+  <script src="../js/content.js"></script>
+  <script src="../js/nav.js"></script>
+  <script src="../js/sections.js"></script>
+  <script src="../js/shop.js"></script>
+
+</body>
+</html>
