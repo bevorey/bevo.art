@@ -999,7 +999,32 @@
 .stage-more:hover { color: var(--color-text); border-color: var(--color-text); }
 
 /* ─── Open Stage page ──────────────────────────────────────────────────── */
+.stage-hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 30rem);
+  gap: var(--space-12);
+  align-items: center;
+}
 .stage-page-head { max-width: 60ch; }
+.stage-reach { margin: 0; }
+.stage-reach > svg { width: 100%; height: auto; display: block; overflow: visible; }
+.reach-tile { fill: var(--color-bg); stroke: var(--color-border-mid); stroke-width: 1; transition: stroke 0.3s; }
+.reach-logo { fill: var(--color-text); }
+.reach-name { fill: var(--color-text-mid); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; }
+.reach-link:hover .reach-tile, .reach-link:focus-visible .reach-tile { stroke: var(--color-gold); }
+.reach-link:focus { outline: none; }
+.reach-cap {
+  text-align: center;
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--color-gold-dim);
+}
+@media (max-width: 900px) {
+  .stage-hero { grid-template-columns: 1fr; }
+  .stage-reach { max-width: 26rem; width: 100%; margin-inline: auto; }
+}
 .stage-page-head .stage-title { margin-top: var(--space-3); }
 .stage-page .stage-layout { margin-top: var(--space-12); }
 .stage-page .stage-steps { margin-top: 0; }

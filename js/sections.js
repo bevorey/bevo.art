@@ -24,6 +24,30 @@
         </li>`).join('');
     }
     if ($('stage-status')) $('stage-status').textContent = B.openStage.status;
+    const r = B.openStage.reach;
+    if ($('stage-reach') && r) {
+      if ($('stage-page-intro')) $('stage-page-intro').innerHTML = r.intro.map(p => `<p>${p}</p>`).join('');
+      // Coin in the middle, one tile per platform in each corner
+      const spots = [[70, 70], [410, 70], [70, 350], [410, 350]];
+      const curve = ([x, y]) => `M240 210 C ${x < 240 ? 180 : 300} 210, ${x} ${y < 210 ? 150 : 270}, ${x} ${y}`;
+      $('stage-reach').innerHTML = `
+        <svg viewBox="0 0 480 420" role="img" aria-label="${r.label}: ${r.platforms.map(p => p.name).join(', ')}">
+          <g class="nft-links">${spots.map(s => `<path d="${curve(s)}"/>`).join('')}</g>
+          ${spots.map((s, i) => `<circle class="nft-pulse" r="3"><animateMotion dur="3.6s" begin="-${(i * 0.9).toFixed(1)}s" repeatCount="indefinite" path="${curve(s)}" keyPoints="1;0" keyTimes="0;1" calcMode="linear"/></circle>`).join('')}
+          <circle class="nft-artist-ring" cx="240" cy="210" r="58"/>
+          <image href="${(window.BEVO_ROOT || '')}images/bevo-coin.png" x="186" y="156" width="108" height="108"/>
+          ${r.platforms.map((p, i) => {
+            const [x, y] = spots[i];
+            const tile = `
+              <rect class="reach-tile" x="${x - 52}" y="${y - 52}" width="104" height="104"/>
+              <svg x="${x - 20}" y="${y - 32}" width="40" height="40" viewBox="0 0 24 24"><path class="reach-logo" d="${p.path}"/></svg>
+              <text class="reach-name" x="${x}" y="${y + 30}" text-anchor="middle">${p.name}</text>`;
+            return p.url ? `<a href="${p.url}" target="_blank" rel="noopener" aria-label="BEVO on ${p.name}" class="reach-link">${tile}</a>` : `<g>${tile}</g>`;
+          }).join('')}
+        </svg>
+        <p class="reach-cap">${r.label}</p>`;
+    }
+
     const n = B.openStage.nft;
     if ($('stage-nft') && n) {
       $('stage-nft').innerHTML = `
