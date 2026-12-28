@@ -55,27 +55,8 @@ window.BEVO = {
         { label: 'Spotify',     url: 'https://open.spotify.com/artist/4mF9PGVr6woqdnAS30mKvW' },
         { label: 'Apple Music', url: 'https://music.apple.com/us/artist/bevo-rey/6781925906' },
       ],
-      works: [
-        {
-          type:         'music',
-          title:        '35',
-          meta:         'Single, 2026',
-          spotifyEmbed: 'https://open.spotify.com/embed/artist/4mF9PGVr6woqdnAS30mKvW?utm_source=generator&theme=0',
-          appleUrl:     'https://music.apple.com/us/album/35-single/6782352168',
-        },
-        {
-          type:    'art',
-          title:   'Silence Is Not Free',
-          src:     'images/freeart.png',
-          caption: 'They covered the mouth and called it safety. The art remained.',
-        },
-        {
-          type:    'writing',
-          title:   'Stone and Light',   // PLACEHOLDER: swap in a real poem
-          excerpt: 'Rise above the noise / arms wide as the horizon / stone holds the light.',
-          link:    '',
-        },
-      ],
+      // Gallery ids (see gallery below). The slide shows these; the Artists page shows all their gallery items.
+      works: ['35', 'silence-is-not-free', 'stone-and-light'],
     },
 
     // ── Sample artists: placeholders to show the layout. Not real people. ──
@@ -87,10 +68,7 @@ window.BEVO = {
       mediums: ['Music', 'Video'],
       bio:     'Producer and singer working between dancehall rhythms and ambient sound.',
       links:   [],
-      works: [
-        { type: 'music', title: 'Low Tide', meta: 'Single, 2026', cover: 'images/sample-kairo-low-tide.jpg', listenUrl: '' },
-        { type: 'writing', title: 'Low Tide (lyric)', excerpt: 'The water pulls back slow / like it knows I have to go.', link: '' },
-      ],
+      works: ['sample-low-tide', 'sample-low-tide-lyric'],
     },
     {
       id:      'sample-art',
@@ -100,10 +78,7 @@ window.BEVO = {
       mediums: ['Art'],
       bio:     'Watercolour and ink, broken into planes and rebuilt.',
       links:   [],
-      works: [
-        { type: 'art', title: 'Blue Hour Bloom', src: 'images/sample-selah-blooms.jpg', caption: 'Watercolour and ink on paper.' },
-        { type: 'art', title: 'Broken Planes',   src: 'images/sample-selah-planes.jpg', caption: 'Digital collage.' },
-      ],
+      works: ['sample-blue-hour-bloom', 'sample-broken-planes'],
     },
     {
       id:      'sample-writing',
@@ -113,10 +88,7 @@ window.BEVO = {
       mediums: ['Writing'],
       bio:     'Short fiction and prose poems about islands, faith and leaving home.',
       links:   [],
-      works: [
-        { type: 'writing', title: 'Salt Letters', excerpt: 'My mother wrote to the sea every Sunday. It never wrote back, but it kept the letters.', link: '' },
-        { type: 'writing', title: 'Harbour Hymn', excerpt: 'We sang to the boats as if they could hear us, and some of them came home.', link: '' },
-      ],
+      works: ['sample-salt-letters', 'sample-harbour-hymn'],
     },
   ],
 

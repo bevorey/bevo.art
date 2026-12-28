@@ -8,10 +8,12 @@
 (function () {
   const grid = document.getElementById('gallery-grid');
   const filtersEl = document.getElementById('gallery-filters');
-  if (!grid || !window.BEVO || !BEVO.gallery) return;
+  if (!window.BEVO || !BEVO.gallery) return;
 
-  const limit = parseInt(grid.dataset.limit, 10);
-  const items = limit > 0 ? BEVO.gallery.slice(0, limit) : BEVO.gallery;
+  const ALL = BEVO.gallery;
+  const byId = Object.fromEntries(ALL.map(it => [it.id, it]));
+  const limit = grid ? parseInt(grid.dataset.limit, 10) : 0;
+  const items = grid ? (limit > 0 ? ALL.slice(0, limit) : ALL) : [];
   // Image paths in content.js are relative to the site root
   const ROOT = window.BEVO_ROOT || '';
   const local = p => (!p || /^(https?:)?\/\//.test(p) || p.startsWith('/') ? p : ROOT + p);
@@ -37,12 +39,22 @@
     play:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>',
   };
 
+  // Artist names link to their profile on the Artists page
+  const artistHref = name => {
+    const a = (BEVO.featured || []).find(f => f.name === name);
+    return a ? `${ROOT}pages/artists.html#spot-${a.id}` : '';
+  };
+  const artistName = it => {
+    const h = artistHref(it.artist);
+    return h ? `<a href="${esc(h)}">${esc(it.artist)}</a>` : esc(it.artist);
+  };
+
   const ytThumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
   const posterOf = it => local(it.poster || it.cover) || (it.youtube ? ytThumb(it.youtube) : '');
 
   // ── Filters ───────────────────────────────────────────────────────────
   let filter = 'all';
-  if (filtersEl) {
+  if (grid && filtersEl) {
     filtersEl.innerHTML = TYPES.map(t => {
       const n = items.filter(i => inFilter(t.key, i.type)).length;
       return `<button type="button" class="gf-btn" data-f="${t.key}" aria-pressed="${t.key === 'all'}">${t.label}<span class="gf-n">${n}</span></button>`;
@@ -83,7 +95,7 @@
     return '';
   }
 
-  grid.innerHTML = items.map((it, i) => `
+  if (grid) grid.innerHTML = items.map((it, i) => `
     <article class="gt gt-${it.type}" data-i="${i}" data-type="${it.type}">
       <button type="button" class="gt-open" aria-label="Open ${esc(it.title)}, ${TYPE_LABEL[it.type]} by ${esc(it.artist)}">
         <div class="gt-media">${media(it)}<span class="gt-tags"><span class="gt-type">${TYPE_LABEL[it.type]}</span>${it.sample ? '<span class="gt-type gt-sample">Sample</span>' : ''}</span></div>
@@ -91,7 +103,7 @@
       <div class="gt-foot">
         <div class="gt-meta">
           <h3 class="gt-title">${esc(it.title)}</h3>
-          <p class="gt-artist">${esc(it.artist)}</p>
+          <p class="gt-artist">${artistName(it)}</p>
         </div>
         <div class="gt-stats">
           <button type="button" class="gt-like" data-like="${esc(it.id)}" aria-pressed="false">${ICON.heart}<span class="gt-count" data-likes></span></button>
@@ -100,10 +112,11 @@
       </div>
     </article>`).join('') + `<p class="gallery-empty" hidden></p>`;
 
-  const tiles = [...grid.querySelectorAll('.gt')];
-  const empty = grid.querySelector('.gallery-empty');
+  const tiles = grid ? [...grid.querySelectorAll('.gt')] : [];
+  const empty = grid && grid.querySelector('.gallery-empty');
 
   function applyFilter() {
+    if (!grid) return;
     let shown = 0;
     tiles.forEach(t => {
       const on = inFilter(filter, t.dataset.type);
@@ -137,8 +150,10 @@
 
   if (E) {
     E.onChange(paintCounts);
-    items.forEach(it => paintCounts(it.id));
-    E.load(items.map(it => it.id));
+    // Every item on the page: gallery tiles and BEVO Artists works alike
+    const ids = [...new Set([...document.querySelectorAll('[data-like]')].map(b => b.dataset.like))];
+    ids.forEach(paintCounts);
+    E.load(ids);
   }
 
   document.addEventListener('click', e => {
@@ -149,7 +164,7 @@
   });
 
   // ── Video previews play only while on screen ──────────────────────────
-  const previews = grid.querySelectorAll('.gt-preview');
+  const previews = grid ? grid.querySelectorAll('.gt-preview') : [];
   if (previews.length && !reduceMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       en.isIntersecting ? en.target.play().catch(() => {}) : en.target.pause();
@@ -162,11 +177,11 @@
   if (!dlg || typeof dlg.showModal !== 'function') return;
   const stage = dlg.querySelector('.vw-stage');
   const info = dlg.querySelector('.vw-info');
-  let current = -1;
+  let current = null;   // id of the item on show
+  let seq = [];         // ids that prev / next step through
+  let opener = null;    // what to give focus back to on close
 
-  function visibleIndexes() {
-    return tiles.filter(t => !t.hidden).map(t => +t.dataset.i);
-  }
+  const visibleIds = () => tiles.filter(t => !t.hidden).map(t => items[+t.dataset.i].id);
 
   function stageFor(it) {
     if (it.type === 'art') {
@@ -207,15 +222,17 @@
     return l.length ? `<div class="vw-links">${l.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>` : '';
   }
 
-  function open(i) {
-    const it = items[i];
-    current = i;
+  function open(id, list) {
+    const it = byId[id];
+    if (!it) return;
+    if (list) seq = list;
+    current = id;
     dlg.dataset.type = it.type;
     stage.innerHTML = stageFor(it);
     info.innerHTML = `
       <p class="vw-type">${TYPE_LABEL[it.type]}${it.meta ? `, ${esc(it.meta)}` : ''}${it.sample ? ' \u00b7 Sample artist' : ''}</p>
       <h3 class="vw-title" id="vw-title">${esc(it.title)}</h3>
-      <p class="vw-artist">${esc(it.artist)}</p>
+      <p class="vw-artist">${artistName(it)}</p>
       ${it.line ? `<p class="vw-line">\u201c${esc(it.line)}\u201d</p>` : ''}
       ${it.tracks ? `<ol class="vw-tracks">${it.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
       ${linksFor(it)}
@@ -223,10 +240,9 @@
         <button type="button" class="gt-like" data-like="${esc(it.id)}" aria-pressed="false">${ICON.heart}<span class="gt-count" data-likes></span></button>
         <span class="gt-views" data-views-wrap>${ICON.eye}<span class="gt-count" data-views></span></span>
       </div>`;
-    const vis = visibleIndexes();
-    const pos = vis.indexOf(i);
+    const pos = seq.indexOf(id);
     dlg.querySelector('[data-vw="prev"]').disabled = pos <= 0;
-    dlg.querySelector('[data-vw="next"]').disabled = pos === -1 || pos >= vis.length - 1;
+    dlg.querySelector('[data-vw="next"]').disabled = pos === -1 || pos >= seq.length - 1;
     if (E) { E.view(it.id); paintCounts(it.id); }
     if (!dlg.open) dlg.showModal();
     // Keep keyboard focus on the viewer, not inside an embedded player
@@ -234,15 +250,24 @@
   }
 
   function step(d) {
-    const vis = visibleIndexes();
-    const pos = vis.indexOf(current);
-    const next = vis[pos + d];
+    const next = seq[seq.indexOf(current) + d];
     if (next != null) open(next);
   }
 
-  grid.addEventListener('click', e => {
-    const b = e.target.closest('.gt-open');
-    if (b) open(+b.closest('.gt').dataset.i);
+  // Gallery tiles step through the tiles in view; BEVO Artists works through that artist's works
+  document.addEventListener('click', e => {
+    const tile = e.target.closest('.gt-open');
+    if (tile && grid && grid.contains(tile)) {
+      opener = tile;
+      open(items[+tile.closest('.gt').dataset.i].id, visibleIds());
+      return;
+    }
+    const w = e.target.closest('[data-open]');
+    if (w) {
+      opener = w;
+      const box = w.closest('[data-seq]');
+      open(w.dataset.open, box ? box.dataset.seq.split(',') : [w.dataset.open]);
+    }
   });
   dlg.querySelector('[data-vw="close"]').addEventListener('click', () => dlg.close());
   dlg.querySelector('[data-vw="prev"]').addEventListener('click', () => step(-1));
@@ -255,7 +280,6 @@
   // Stop any music or video when the viewer closes
   dlg.addEventListener('close', () => {
     stage.innerHTML = '';
-    const t = tiles.find(t => +t.dataset.i === current);
-    if (t) t.querySelector('.gt-open').focus();
+    if (opener && document.contains(opener)) opener.focus();
   });
 })();

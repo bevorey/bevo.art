@@ -1,5 +1,7 @@
 /* ─── BEVO Artists ────────────────────────────────────────────────────────
-   Renders BEVO.featured from content.js.
+   Renders BEVO.featured from content.js. Each artist's works are gallery
+   ids, so a work here is the same item as in the gallery: same viewer,
+   same likes and views (js/gallery.js and js/engage.js handle those).
    Home page: a row of slides, one artist at a time.
    Artists page (<div id="spot-track" data-mode="list">): every artist,
    one profile after another, with no carousel.
@@ -41,66 +43,61 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const pad = n => String(n).padStart(2, '0');
-  const LABEL = { music: 'Music', art: 'Art', writing: 'Writing' };
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LABEL = { music: 'Music', art: 'Visuals', video: 'Video', writing: 'Writing' };
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg>';
+  const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+
+  // Works come from the gallery, so both show the same item, likes and views
+  const GALLERY = (BEVO.gallery || []);
+  const byId = Object.fromEntries(GALLERY.map(it => [it.id, it]));
+  function worksOf(a) {
+    const picked = (a.works || []).map(id => byId[id]).filter(Boolean);
+    if (!listMode) return picked;
+    // Artists page: the picked works first, then everything else of theirs in the gallery
+    return picked.concat(GALLERY.filter(it => it.artist === a.name && !picked.includes(it)));
+  }
 
   // ── Work boxes ────────────────────────────────────────────────────────
-  function workBox(w, artist) {
-    const label = `<p class="work-label">${LABEL[w.type] || w.type}</p>`;
+  function workBox(it) {
+    const label = `<p class="work-label">${LABEL[it.type] || it.type}</p>`;
+    const open = inner => `<button type="button" class="work-open" data-open="${esc(it.id)}" aria-label="Open ${esc(it.title)}">${inner}</button>`;
+    const head = `<div class="work-head"><h4 class="work-title">${esc(it.title)}</h4>${it.meta ? `<span class="work-meta">${esc(it.meta)}</span>` : ''}</div>`;
+    let body = '';
 
-    if (w.type === 'music') {
-      const links = [
-        w.appleUrl  && `<a href="${w.appleUrl}" target="_blank" rel="noopener">Apple Music</a>`,
-        w.listenUrl && `<a href="${w.listenUrl}" target="_blank" rel="noopener">Listen</a>`,
-      ].filter(Boolean).join('');
+    if (it.type === 'music') {
+      body = it.appleEmbed
+        ? `${open(head)}
+           <iframe class="work-player" src="${esc(it.appleEmbed)}" height="175" loading="lazy"
+             allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+             sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+             title="${esc(it.title)} by ${esc(it.artist)}"></iframe>`
+        : open(`${it.cover ? `<div class="work-image"><img src="${esc(local(it.cover))}" alt="" loading="lazy"></div>` : ''}${head}`);
+    } else if (it.type === 'art') {
+      body = open(`<div class="work-image"><img src="${esc(local(it.src))}" alt="" loading="lazy"></div>
+        <h4 class="work-title">${esc(it.title)}</h4>
+        ${it.line ? `<p class="work-caption">${esc(it.line)}</p>` : ''}`);
+    } else if (it.type === 'video') {
+      const poster = local(it.poster) || (it.youtube ? `https://i.ytimg.com/vi/${encodeURIComponent(it.youtube)}/hqdefault.jpg` : '');
+      body = open(`${poster ? `<div class="work-image"><img src="${esc(poster)}" alt="" loading="lazy"></div>` : ''}<h4 class="work-title">${esc(it.title)}</h4>`);
+    } else if (it.type === 'writing') {
+      const lines = (it.text || []).filter(Boolean).slice(0, 4);
+      body = open(`<h4 class="work-title">${esc(it.title)}</h4>
+        <blockquote class="work-excerpt">${lines.map(esc).join('<br>')}</blockquote>`);
+    }
 
-      if (w.spotifyEmbed) {
-        return `
-          <div class="work-box work-music">
-            ${label}
-            <div class="work-head">
-              <h4 class="work-title">${w.title}</h4>
-              ${w.meta ? `<span class="work-meta">${w.meta}</span>` : ''}
-            </div>
-            <iframe class="work-player" src="${w.spotifyEmbed}" height="152" loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              title="${w.title} by ${artist.name} on Spotify"></iframe>
-            ${links ? `<div class="work-links">${links}</div>` : ''}
-          </div>`;
-      }
-      return `
-        <div class="work-box work-music">
-          ${label}
-          ${w.cover ? `<div class="work-image"><img src="${local(w.cover)}" alt="${w.title} cover" loading="lazy"></div>` : ''}
-          <div class="work-head">
-            <h4 class="work-title">${w.title}</h4>
-            ${w.meta ? `<span class="work-meta">${w.meta}</span>` : ''}
+    return `
+      <div class="work-box work-${it.type}">
+        ${label}
+        ${body}
+        <div class="work-foot">
+          ${it.appleUrl ? `<div class="work-links"><a href="${esc(it.appleUrl)}" target="_blank" rel="noopener">Apple Music</a></div>` : '<span></span>'}
+          <div class="gt-stats">
+            <button type="button" class="gt-like" data-like="${esc(it.id)}" aria-pressed="false">${HEART}<span class="gt-count" data-likes></span></button>
+            <span class="gt-views" data-views-wrap>${EYE}<span class="gt-count" data-views></span></span>
           </div>
-          ${links ? `<div class="work-links">${links}</div>` : ''}
-        </div>`;
-    }
-
-    if (w.type === 'art') {
-      return `
-        <figure class="work-box work-art">
-          ${label}
-          <div class="work-image"><img src="${local(w.src)}" alt="${w.title}" loading="lazy"></div>
-          <figcaption>
-            <h4 class="work-title">${w.title}</h4>
-            ${w.caption ? `<p class="work-caption">${w.caption}</p>` : ''}
-          </figcaption>
-        </figure>`;
-    }
-
-    if (w.type === 'writing') {
-      return `
-        <div class="work-box work-writing">
-          ${label}
-          <h4 class="work-title">${w.title}</h4>
-          <blockquote class="work-excerpt">${w.excerpt}</blockquote>
-          ${w.link ? `<div class="work-links"><a href="${w.link}" target="_blank" rel="noopener">Read</a></div>` : ''}
-        </div>`;
-    }
-    return '';
+        </div>
+      </div>`;
   }
 
   // ── Slides ────────────────────────────────────────────────────────────
@@ -117,13 +114,18 @@
             ${a.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join('')}
           </div>` : ''}
       </div>
-      <div class="spot-works spot-works-${Math.min(a.works.length, 3)}">
-        ${a.works.map(w => workBox(w, a)).join('')}
-      </div>
+      ${(w => `<div class="spot-works spot-works-${Math.min(w.length, 3)}" data-seq="${esc(w.map(it => it.id).join(','))}">
+        ${w.map(workBox).join('')}
+      </div>`)(worksOf(a))}
     </article>`).join('');
 
   const slides = [...track.querySelectorAll('.spot-slide')];
-  if (listMode) return; // Artists page: no carousel controls
+  if (listMode) {
+    // Artists page: no carousel. Jump to the artist named in the link (#spot-bevo-rey)
+    const t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+    return;
+  }
 
   // ── Navigation ────────────────────────────────────────────────────────
   if (namesEl && slides.length > 1) {

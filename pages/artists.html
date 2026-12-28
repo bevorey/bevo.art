@@ -66,6 +66,20 @@
         </div>
       </div>
     </section>
+
+    <dialog class="viewer" id="viewer" aria-labelledby="vw-title">
+      <div class="vw-frame">
+        <div class="vw-stage"></div>
+        <div class="vw-side">
+          <div class="vw-info"></div>
+          <div class="vw-nav">
+            <button type="button" class="spot-arrow" data-vw="prev" aria-label="Previous work">&#8592;</button>
+            <button type="button" class="spot-arrow" data-vw="next" aria-label="Next work">&#8594;</button>
+          </div>
+        </div>
+        <button type="button" class="vw-close" data-vw="close" aria-label="Close">&#215;</button>
+      </div>
+    </dialog>
   </main>
 
   <!-- ─── Footer ────────────────────────────────────────────────────────── -->
@@ -87,6 +101,8 @@
   <script src="../js/nav.js"></script>
   <script src="../js/sections.js"></script>
   <script src="../js/featured.js"></script>
+  <script src="../js/engage.js"></script>
+  <script src="../js/gallery.js"></script>
 
 </body>
 </html>
