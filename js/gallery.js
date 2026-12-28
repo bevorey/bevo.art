@@ -1,5 +1,6 @@
 /* ─── Gallery: music, visuals and writing in one grid ─────────────────────
    Renders BEVO.gallery from content.js. Filters narrow the grid by type.
+   <div id="gallery-grid" data-limit="6">  shows only the first six (home page)
    Clicking a tile opens it full size in a viewer (with the player for
    music and video). Likes and views come from js/engage.js.
 ──────────────────────────────────────────────────────────────────────── */
@@ -9,7 +10,11 @@
   const filtersEl = document.getElementById('gallery-filters');
   if (!grid || !window.BEVO || !BEVO.gallery) return;
 
-  const items = BEVO.gallery;
+  const limit = parseInt(grid.dataset.limit, 10);
+  const items = limit > 0 ? BEVO.gallery.slice(0, limit) : BEVO.gallery;
+  // Image paths in content.js are relative to the site root
+  const ROOT = window.BEVO_ROOT || '';
+  const local = p => (!p || /^(https?:)?\/\//.test(p) || p.startsWith('/') ? p : ROOT + p);
   const E = window.BEVO_ENGAGE;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -33,7 +38,7 @@
   };
 
   const ytThumb = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
-  const posterOf = it => it.poster || it.cover || (it.youtube ? ytThumb(it.youtube) : '');
+  const posterOf = it => local(it.poster || it.cover) || (it.youtube ? ytThumb(it.youtube) : '');
 
   // ── Filters ───────────────────────────────────────────────────────────
   let filter = 'all';
@@ -54,11 +59,11 @@
   // ── Tiles ─────────────────────────────────────────────────────────────
   function media(it) {
     if (it.type === 'art') {
-      return `<img src="${esc(it.src)}" alt="" loading="lazy">`;
+      return `<img src="${esc(local(it.src))}" alt="" loading="lazy">`;
     }
     if (it.type === 'music') {
       return it.cover
-        ? `<img src="${esc(it.cover)}" alt="" loading="lazy"><span class="gt-play">${ICON.play}</span>`
+        ? `<img src="${esc(local(it.cover))}" alt="" loading="lazy"><span class="gt-play">${ICON.play}</span>`
         : `<div class="gt-cover">
              <span class="gt-cover-title">${esc(it.title)}</span>
              ${it.tracks ? `<ol class="gt-cover-tracks">${it.tracks.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
@@ -71,7 +76,7 @@
     if (it.type === 'video') {
       const poster = posterOf(it);
       return `${it.preview
-        ? `<video class="gt-preview" src="${esc(it.preview)}" ${poster ? `poster="${esc(poster)}"` : ''} muted loop playsinline preload="none"></video>`
+        ? `<video class="gt-preview" src="${esc(local(it.preview))}" ${poster ? `poster="${esc(poster)}"` : ''} muted loop playsinline preload="none"></video>`
         : poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : '<div class="gt-cover"></div>'}
         <span class="gt-play">${ICON.play}</span>`;
     }
@@ -81,7 +86,7 @@
   grid.innerHTML = items.map((it, i) => `
     <article class="gt gt-${it.type}" data-i="${i}" data-type="${it.type}">
       <button type="button" class="gt-open" aria-label="Open ${esc(it.title)}, ${TYPE_LABEL[it.type]} by ${esc(it.artist)}">
-        <div class="gt-media">${media(it)}<span class="gt-type">${TYPE_LABEL[it.type]}</span></div>
+        <div class="gt-media">${media(it)}<span class="gt-tags"><span class="gt-type">${TYPE_LABEL[it.type]}</span>${it.sample ? '<span class="gt-type gt-sample">Sample</span>' : ''}</span></div>
       </button>
       <div class="gt-foot">
         <div class="gt-meta">
@@ -165,7 +170,7 @@
 
   function stageFor(it) {
     if (it.type === 'art') {
-      return `<img class="vw-img" src="${esc(it.src)}" alt="${esc(it.title)}">`;
+      return `<img class="vw-img" src="${esc(local(it.src))}" alt="${esc(it.title)}">`;
     }
     if (it.type === 'music') {
       return it.appleEmbed
@@ -173,7 +178,7 @@
              allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
              sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
              title="${esc(it.title)} by ${esc(it.artist)}"></iframe>`
-        : media(it);
+        : it.cover ? `<img class="vw-img" src="${esc(local(it.cover))}" alt="${esc(it.title)} cover">` : media(it);
     }
     if (it.type === 'writing') {
       return `<div class="vw-words">${(it.text || []).map(l => l ? `<p>${esc(l)}</p>` : '<p class="gt-gap"></p>').join('')}</div>`;
@@ -208,7 +213,7 @@
     dlg.dataset.type = it.type;
     stage.innerHTML = stageFor(it);
     info.innerHTML = `
-      <p class="vw-type">${TYPE_LABEL[it.type]}${it.meta ? `, ${esc(it.meta)}` : ''}</p>
+      <p class="vw-type">${TYPE_LABEL[it.type]}${it.meta ? `, ${esc(it.meta)}` : ''}${it.sample ? ' \u00b7 Sample artist' : ''}</p>
       <h3 class="vw-title" id="vw-title">${esc(it.title)}</h3>
       <p class="vw-artist">${esc(it.artist)}</p>
       ${it.line ? `<p class="vw-line">\u201c${esc(it.line)}\u201d</p>` : ''}

@@ -70,7 +70,7 @@ ul, ol {
 /* ─── Section layout ─────────────────────────────────────────────────────── */
 
 .section {
-  padding-block: var(--space-24);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
 }
 
 .section-header {
@@ -109,7 +109,7 @@ ul, ol {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--color-gold) 30%, var(--color-gold) 70%, transparent);
   opacity: 0.2;
-  margin-block: var(--space-24);
+  margin-block: 0;
 }
 
 /* ─── Buttons ─────────────────────────────────────────────────────────────── */

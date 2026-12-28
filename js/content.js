@@ -8,6 +8,7 @@ window.BEVO = {
     description: 'BEVO is an artist community tokenizing art. We curate music, visuals and writing, powered by Web3 tools and the BEVO Token.',
     whitepaper:  'docs/BEVO_Whitepaper_v2.4.pdf',
     tokenPage:   'pages/token.html',
+    galleryPage: 'pages/gallery.html',
   },
 
   social: {
@@ -80,12 +81,12 @@ window.BEVO = {
       id:      'sample-music',
       sample:  true,
       name:    'Kairo Wynter',
-      avatar:  'images/tribal-pattern.jpg',
+      avatar:  'images/sample-kairo-low-tide.jpg',
       mediums: ['Music', 'Video'],
       bio:     'Producer and singer working between dancehall rhythms and ambient sound.',
       links:   [],
       works: [
-        { type: 'music', title: 'Low Tide', meta: 'Single, 2026', cover: 'images/tribal-pattern.jpg', listenUrl: '' },
+        { type: 'music', title: 'Low Tide', meta: 'Single, 2026', cover: 'images/sample-kairo-low-tide.jpg', listenUrl: '' },
         { type: 'writing', title: 'Low Tide (lyric)', excerpt: 'The water pulls back slow / like it knows I have to go.', link: '' },
       ],
     },
@@ -93,20 +94,20 @@ window.BEVO = {
       id:      'sample-art',
       sample:  true,
       name:    'Selah Moss',
-      avatar:  'images/art-watercolor.jpg',
+      avatar:  'images/sample-selah-blooms.jpg',
       mediums: ['Art'],
-      bio:     'Watercolour and ink portraits, broken into planes and rebuilt.',
+      bio:     'Watercolour and ink, broken into planes and rebuilt.',
       links:   [],
       works: [
-        { type: 'art', title: 'Fractured', src: 'images/art-watercolor.jpg', caption: 'Watercolour and ink on paper.' },
-        { type: 'art', title: 'Classical Frequency', src: 'images/art-david.jpg', caption: 'Digital collage.' },
+        { type: 'art', title: 'Blue Hour Bloom', src: 'images/sample-selah-blooms.jpg', caption: 'Watercolour and ink on paper.' },
+        { type: 'art', title: 'Broken Planes',   src: 'images/sample-selah-planes.jpg', caption: 'Digital collage.' },
       ],
     },
     {
       id:      'sample-writing',
       sample:  true,
       name:    'Theo Vance',
-      avatar:  'images/art-figure.png',
+      avatar:  'images/sample-theo-harbour.jpg',
       mediums: ['Writing'],
       bio:     'Short fiction and prose poems about islands, faith and leaving home.',
       links:   [],
@@ -151,6 +152,9 @@ window.BEVO = {
   //
   // PLACEHOLDERS: the art lines and the three poems are placeholder words.
   // Replace them with your own.
+  // The first six show on the home page; the Gallery page shows them all.
+  // sample: true marks placeholder work by the sample artists in Featured.
+  // Remove those entries (and the sample artists) before launch.
   gallery: [
     {
       id: 'silence-is-not-free', type: 'art', artist: 'Bevo Rey',
@@ -168,9 +172,10 @@ window.BEVO = {
       spotifyUrl: 'https://open.spotify.com/artist/4mF9PGVr6woqdnAS30mKvW',
     },
     {
-      id: 'stone-and-light', type: 'writing', artist: 'Bevo Rey',
-      title: 'Stone and Light',
-      text: ['Rise above the noise,', 'arms wide as the horizon.', 'Stone holds the light', 'long after the sun has gone.'],
+      id: 'sample-low-tide', type: 'music', artist: 'Kairo Wynter', sample: true,
+      title: 'Low Tide',
+      meta:  'Single, 2026',
+      cover: 'images/sample-kairo-low-tide.jpg',
     },
     {
       id: 'fractured', type: 'art', artist: 'Bevo Rey',
@@ -179,10 +184,34 @@ window.BEVO = {
       line:  'The face behind the frame knows which mirror lies.',
     },
     {
+      id: 'sample-salt-letters', type: 'writing', artist: 'Theo Vance', sample: true,
+      title: 'Salt Letters',
+      text: ['My mother wrote to the sea every Sunday.', 'It never wrote back,', 'but it kept the letters.'],
+    },
+    {
+      id: 'sample-blue-hour-bloom', type: 'art', artist: 'Selah Moss', sample: true,
+      title: 'Blue Hour Bloom',
+      src:   'images/sample-selah-blooms.jpg',
+      line:  'Watercolour and ink on paper.',
+    },
+
+    // ── Gallery page only from here ──
+    {
+      id: 'stone-and-light', type: 'writing', artist: 'Bevo Rey',
+      title: 'Stone and Light',
+      text: ['Rise above the noise,', 'arms wide as the horizon.', 'Stone holds the light', 'long after the sun has gone.'],
+    },
+    {
       id: 'ascension', type: 'art', artist: 'Bevo Rey',
       title: 'Ascension',
       src:   'images/art-figure.png',
       line:  'Arms wide as the horizon. Stone holds the light.',
+    },
+    {
+      id: 'sample-broken-planes', type: 'art', artist: 'Selah Moss', sample: true,
+      title: 'Broken Planes',
+      src:   'images/sample-selah-planes.jpg',
+      line:  'Digital collage.',
     },
     {
       id: 'caribbean-frequency', type: 'writing', artist: 'Bevo Rey',
@@ -196,10 +225,20 @@ window.BEVO = {
       line:  'Even marble chews gum.',
     },
     {
+      id: 'sample-low-tide-lyric', type: 'writing', artist: 'Kairo Wynter', sample: true,
+      title: 'Low Tide (lyric)',
+      text: ['The water pulls back slow,', 'like it knows I have to go.'],
+    },
+    {
       id: 'tribal-memory', type: 'art', artist: 'Bevo Rey',
       title: 'Tribal Memory',
       src:   'images/tribal-pattern.jpg',
       line:  'These lines were drawn before language.',
+    },
+    {
+      id: 'sample-harbour-hymn', type: 'writing', artist: 'Theo Vance', sample: true,
+      title: 'Harbour Hymn',
+      text: ['We sang to the boats', 'as if they could hear us,', '', 'and some of them came home.'],
     },
     {
       id: 'the-token-and-the-song', type: 'writing', artist: 'Bevo Rey',
