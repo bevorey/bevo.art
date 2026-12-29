@@ -2,7 +2,7 @@
    Renders from BEVO.token in content.js (whitepaper v2.4).
    <div id="token-block" data-mode="compact">  landing page summary
    <div id="token-block" data-mode="full">     pages/token.html
-   The Buy button appears only when token.poolLive is true.
+   The Buy button, live badge and Market charts appear only when token.poolLive is true.
 ──────────────────────────────────────────────────────────────────────── */
 
 (function () {
@@ -66,7 +66,7 @@
     </div>`;
 
   const status = T.poolLive
-    ? ''
+    ? `<p class="tk-status tk-live"><span class="tk-live-dot" aria-hidden="true"></span>Live and trading on PancakeSwap</p>`
     : `<p class="tk-status"><span class="tk-status-dot" aria-hidden="true"></span>Trading has not opened yet. It opens when the 1M BEVO + 1 BNB launch pool is supplied on ${T.dex}.</p>`;
 
   const actions = (extra = '') => `
@@ -86,6 +86,33 @@
       </div>
       ${body}
     </section>`;
+
+  // ── Market: live charts, one at a time ───────────────────────────────
+  const M = T.market || {};
+  const embedOf = (k, url) => {
+    if (!url) return '';
+    if (k === 'dexscreener') return url + (url.includes('?') ? '&' : '?')
+      + 'embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=60';
+    if (k === 'geckoterminal') return url + (url.includes('?') ? '&' : '?')
+      + 'embed=1&info=0&swaps=0&grayscale=0&light_chart=0&chart_type=price&resolution=1h';
+    return url;
+  };
+  const charts = ['dexscreener', 'geckoterminal'].filter(k => M[k] && M[k].url);
+  const market = T.poolLive && charts.length ? `
+    <section class="tk-block tk-market" id="market">
+      <div class="tk-block-head">
+        <p class="section-label">Market</p>
+        <h2 class="tk-block-title">Live charts</h2>
+      </div>
+      <div class="tk-market-tabs" role="tablist" aria-label="Chart source">
+        ${charts.map((k, i) => `<button type="button" role="tab" class="tk-market-tab" data-chart="${k}" aria-selected="${i === 0}">${M[k].label}<span>${M[k].pool}</span></button>`).join('')}
+      </div>
+      <div class="tk-market-frame">
+        ${charts.map((k, i) => `<iframe class="tk-chart" data-chart="${k}" title="${T.symbol} chart on ${M[k].label}" loading="lazy"
+            ${i === 0 ? `src="${embedOf(k, M[k].url)}"` : `data-src="${embedOf(k, M[k].url)}" hidden`}></iframe>`).join('')}
+      </div>
+      <p class="tk-market-links">${charts.map(k => `<a href="${M[k].url}" target="_blank" rel="noopener">Open on ${M[k].label}</a>`).join('')}</p>
+    </section>` : '';
 
   const risk = `<p class="tk-risk">BEVO can lose some or all of its value. ${T.disclaimer}</p>`;
 
@@ -110,7 +137,8 @@
         ${block('Liquidity policy', 'What a yearly release burns', '<div data-tk="burn"></div>',
           'Each year 1M BEVO unlocks. Up to 1 BNB is added with the BEVO it matches at the current price, and the rest is burned.')}
       </div>
-      ${actions(tokenPage ? `<a href="${tokenPage}" class="btn btn-gold">Full tokenomics</a>` : '')}
+      ${actions((tokenPage ? `<a href="${tokenPage}" class="btn btn-gold">Full tokenomics</a>` : '')
+        + (T.poolLive && tokenPage && charts.length ? `<a href="${tokenPage}#market" class="btn btn-ghost">Live chart</a>` : ''))}
       ${risk}`;
   }
 
@@ -135,12 +163,13 @@
         ${status}
         ${actions()}
         <nav class="tk-toc" aria-label="On this page">
-          <a href="#supply">Supply</a><a href="#launch">Launch</a><a href="#schedule">Release schedule</a>
+          ${market ? '<a href="#market">Market</a>' : ''}<a href="#supply">Supply</a><a href="#launch">Launch</a><a href="#schedule">Release schedule</a>
           <a href="#burns">Burns</a><a href="#holders">Original holders</a><a href="#locks">Locks</a>
           <a href="#roadmap">Roadmap</a><a href="#risks">Risks</a>
         </nav>
       </header>
 
+      ${market}
       <div id="supply">${block('Supply', 'Where the 7.77M goes', `
         <div data-tk="alloc"></div>
         <details class="tk-details">
@@ -224,6 +253,16 @@
   mount('burn', TK.burnCalc);
   mount('pool', TK.poolCurve);
   mount('schedule', TK.schedule);
+
+  // ── Chart tabs: load each chart the first time it is shown ───────────
+  el.querySelectorAll('.tk-market-tab').forEach(tab => tab.addEventListener('click', () => {
+    el.querySelectorAll('.tk-market-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    el.querySelectorAll('iframe.tk-chart').forEach(f => {
+      const on = f.dataset.chart === tab.dataset.chart;
+      if (on && f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; }
+      f.hidden = !on;
+    });
+  }));
 
   // ── Copy contract ─────────────────────────────────────────────────────
   el.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {

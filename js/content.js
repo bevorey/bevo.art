@@ -470,7 +470,12 @@ window.BEVO = {
     dex:             'PancakeSwap Infinity',
     lock:            'UNCX',
     contractAddress: '0x2dd5765Ffc9c50d398bF2E0647228d6505b989dC',
-    poolLive:        false,  // set to true when the PancakeSwap pool is live: the Buy button appears
+    poolLive:        true,   // trading is open: shows the live badge, the Buy button and the Market charts
+    // Live charts on the Token page (Market section). Leave a url empty to hide that chart.
+    market: {
+      dexscreener:   { label: 'DexScreener',   pool: 'PancakeSwap v3',       url: 'https://dexscreener.com/bsc/0x0cabb6d63ad9a62179fcdb6403f4d55149774c75' },
+      geckoterminal: { label: 'GeckoTerminal', pool: 'PancakeSwap Infinity', url: 'https://www.geckoterminal.com/bsc/pools/0xfc6c57a129b6ac1fc4d22ba3f89cd761e3175a6487461df63aadbfb1ad7fe2c8' },
+    },
     holderForm:      '',     // link to the original-holder wallet form, once it is published
     audit:           '',     // link to the audit report, once it is published
 
@@ -511,7 +516,7 @@ window.BEVO = {
     // status: 'complete' | 'pending' | 'planned'
     roadmap: [
       { stage: 'Launch',   status: 'complete', milestone: 'Contract deployed on BSC mainnet' },
-      { stage: 'Launch',   status: 'pending',  milestone: 'Initial offering: 1M BEVO + 1 BNB on PancakeSwap Infinity, locked with UNCX' },
+      { stage: 'Launch',   status: 'complete', milestone: 'Initial offering: 1M BEVO + 1 BNB on PancakeSwap Infinity, locked with UNCX' },
       { stage: 'Launch',   status: 'pending',  milestone: 'Liquidity and exchange reserves locked with UNCX' },
       { stage: 'Launch',   status: 'pending',  milestone: 'Independent smart contract audit published' },
       { stage: 'Launch',   status: 'pending',  milestone: 'NFT collection launches on OpenSea' },
