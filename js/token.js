@@ -92,12 +92,13 @@
   const embedOf = (k, url) => {
     if (!url) return '';
     if (k === 'dexscreener') return url + (url.includes('?') ? '&' : '?')
-      + 'embed=1&loadChartSettings=0&trades=0&tabs=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=60';
+      // DexScreener's chart collapses when its trades panel is switched off, so keep its normal chart + trades layout
+      + 'embed=1&loadChartSettings=0&info=0&chartLeftToolbar=0&chartTheme=dark&theme=dark&chartStyle=1&chartType=usd&interval=60';
     if (k === 'geckoterminal') return url + (url.includes('?') ? '&' : '?')
       + 'embed=1&info=0&swaps=0&grayscale=0&light_chart=0&chart_type=price&resolution=1h';
     return url;
   };
-  const charts = ['dexscreener', 'geckoterminal'].filter(k => M[k] && M[k].url);
+  const charts = ['geckoterminal', 'dexscreener'].filter(k => M[k] && M[k].url);
   const market = T.poolLive && charts.length ? `
     <section class="tk-block tk-market" id="market">
       <div class="tk-block-head">
@@ -107,7 +108,7 @@
       <div class="tk-market-tabs" role="tablist" aria-label="Chart source">
         ${charts.map((k, i) => `<button type="button" role="tab" class="tk-market-tab" data-chart="${k}" aria-selected="${i === 0}">${M[k].label}<span>${M[k].pool}</span></button>`).join('')}
       </div>
-      <div class="tk-market-frame">
+      <div class="tk-market-frame" data-showing="${charts[0]}">
         ${charts.map((k, i) => `<iframe class="tk-chart" data-chart="${k}" title="${T.symbol} chart on ${M[k].label}" loading="lazy"
             ${i === 0 ? `src="${embedOf(k, M[k].url)}"` : `data-src="${embedOf(k, M[k].url)}" hidden`}></iframe>`).join('')}
       </div>
@@ -262,6 +263,7 @@
       if (on && f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; }
       f.hidden = !on;
     });
+    el.querySelector('.tk-market-frame').dataset.showing = tab.dataset.chart;
   }));
 
   // ── Copy contract ─────────────────────────────────────────────────────
