@@ -102,19 +102,27 @@
   // ── Footer ────────────────────────────────────────────────────────────
   if ($('footer-links')) {
     const s = B.social || {};
-    const links = [
-      ['Spotify',     s.spotify],
-      ['Apple Music', s.apple],
-      ['X',           s.x],
-      ['TikTok',      s.tiktok],
-      ['YouTube',     s.youtube],
-      ['Discord',     s.discord],
-      ['Telegram',    s.telegram],
-      ['Whitepaper',  B.site && B.site.whitepaper && (window.BEVO_ROOT || '') + B.site.whitepaper],
-    ].filter(([, url]) => url);
-    $('footer-links').innerHTML = links.map(([label, url]) =>
-      `<a href="${url}" class="footer-link" target="_blank" rel="noopener">${label}</a>`).join('');
+    const I = B.icons || {};
+    const icon = k => I[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>` : '';
+    // Official channels as icons; X first
+    const channels = [
+      ['X',           'x',        s.x],
+      ['TikTok',      'tiktok',   s.tiktok],
+      ['YouTube',     'youtube',  s.youtube],
+      ['Discord',     'discord',  s.discord],
+      ['Telegram',    'telegram', s.telegram],
+      ['Spotify',     'spotify',  s.spotify],
+      ['Apple Music', 'apple',    s.apple],
+    ].filter(([, , url]) => url);
+    const wp = B.site && B.site.whitepaper && (window.BEVO_ROOT || '') + B.site.whitepaper;
+    $('footer-links').innerHTML = `
+      <div class="footer-icons">
+        ${channels.map(([label, k, url]) => `<a href="${url}" class="footer-icon" target="_blank" rel="noopener" aria-label="BEVO on ${label}" title="${label}">${icon(k)}</a>`).join('')}
+      </div>
+      ${s.email ? `<a href="mailto:${s.email}" class="footer-link footer-email" aria-label="Email BEVO at ${s.email}">${icon('email')}<span>${s.email}</span></a>` : ''}
+      ${wp ? `<a href="${wp}" class="footer-link" target="_blank" rel="noopener">Whitepaper</a>` : ''}`;
   }
+
   if ($('footer-year')) $('footer-year').textContent = `© ${new Date().getFullYear()} bevo.art`;
   if ($('footer-legal') && B.token) $('footer-legal').textContent = B.token.disclaimer;
 })();
