@@ -109,7 +109,7 @@
         ${charts.map((k, i) => `<button type="button" role="tab" class="tk-market-tab" data-chart="${k}" aria-selected="${i === 0}">${M[k].label}<span>${M[k].pool}</span></button>`).join('')}
       </div>
       <div class="tk-market-frame" data-showing="${charts[0]}">
-        ${charts.map((k, i) => `<iframe class="tk-chart" data-chart="${k}" title="${T.symbol} chart on ${M[k].label}" loading="lazy"
+        ${charts.map((k, i) => `<iframe class="tk-market-chart" data-chart="${k}" title="${T.symbol} chart on ${M[k].label}" loading="lazy"
             ${i === 0 ? `src="${embedOf(k, M[k].url)}"` : `data-src="${embedOf(k, M[k].url)}" hidden`}></iframe>`).join('')}
       </div>
       <p class="tk-market-links">${charts.map(k => `<a href="${M[k].url}" target="_blank" rel="noopener">Open on ${M[k].label}</a>`).join('')}</p>
@@ -258,7 +258,7 @@
   // ── Chart tabs: load each chart the first time it is shown ───────────
   el.querySelectorAll('.tk-market-tab').forEach(tab => tab.addEventListener('click', () => {
     el.querySelectorAll('.tk-market-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-    el.querySelectorAll('iframe.tk-chart').forEach(f => {
+    el.querySelectorAll('iframe.tk-market-chart').forEach(f => {
       const on = f.dataset.chart === tab.dataset.chart;
       if (on && f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; }
       f.hidden = !on;
