@@ -32,7 +32,7 @@ window.BEVO = {
       // position: which part of the image stays in frame (CSS object-position)
       // dim: 0 = black, 1 = full brightness (default 0.5)
       // type: 'youtube' plays a YouTube video muted in the background; id is the part after youtu.be/
-      { type: 'youtube', id: 'Rr6_aJNlKsI', title: 'BEVO.Art', dim: 0.55 },
+      { type: 'video', src: 'images/bevo-promo.mp4', poster: 'images/bevo-promo-poster.jpg', title: 'BEVO.Art', dim: 0.6 },
       { type: 'image', src: 'images/freeart.png',        title: 'Silence Is Not Free', position: 'center 40%' },
       { type: 'image', src: 'images/art-watercolor.jpg', title: 'Fractured',           position: 'center 35%', dim: 0.45 },
       { type: 'image', src: 'images/tribal-pattern.jpg', title: 'Tribal Memory',       dim: 0.3 },
